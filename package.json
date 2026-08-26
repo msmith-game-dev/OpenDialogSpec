@@ -1,0 +1,26 @@
+{
+  "name": "opendialogspec",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A specification for describing game dialogue, and a generator that turns it into engine-specific code.",
+  "license": "Apache-2.0",
+  "author": "Arctic Flame Games Ltd",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msmith-game-dev/OpenDialogSpec.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "pnpm test"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}
