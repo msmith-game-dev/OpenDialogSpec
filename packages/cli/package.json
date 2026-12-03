@@ -1,0 +1,46 @@
+{
+  "name": "@opendialog/cli",
+  "version": "0.1.0-draft.0",
+  "description": "Command-line validator and code generator for OpenDialogSpec dialogue documents.",
+  "license": "Apache-2.0",
+  "author": "Arctic Flame Games Ltd",
+  "type": "module",
+  "keywords": [
+    "opendialog",
+    "dialogue",
+    "cli",
+    "validator",
+    "codegen",
+    "unity",
+    "gamedev"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msmith-game-dev/OpenDialogSpec.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "opendialog": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/run.d.ts",
+      "default": "./dist/run.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@opendialog/core": "workspace:*",
+    "@opendialog/generators": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
