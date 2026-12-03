@@ -1,6 +1,7 @@
 # ADR-0005: Localization — inline source text, a declared language, and stable keys on every string
 
-- **Status:** Proposed
+- **Status:** Accepted
+- **Decided:** 2026-12-03
 - **Date:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 
@@ -39,3 +40,10 @@ string tables per locale; Ink has none. Arcanus is English-only, with text inlin
 - Positive: documents stay readable; translation needs no format change.
 - Negative: derived keys are positional, so a team that starts translating without adding ids loses
   translations on the next insert; no plural or gender handling in 0.1-draft.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The seven founding records were posted to the
+project owner together (Guild Hall question `dcd5f8f3`) with acceptance as the stated fallback, on the
+owner's standing instruction for this milestone: approve founding decisions, ask for changes after. A
+requested change is a superseding record, not an edit here.

@@ -1,6 +1,7 @@
 # ADR-0001: Adopt OpenQuestSpec's format and toolchain conventions, recorded one by one
 
-- **Status:** Proposed
+- **Status:** Accepted
+- **Decided:** 2026-12-03
 - **Date:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 - **Driven by:** Arcanus Legends, which generates its quest code from OpenQuestSpec and wants its NPC
@@ -56,3 +57,10 @@ has a known structure; open parts (emotions, flag names, `signal` types and thei
 - Negative: OpenQuestSpec's mistakes are inherited (strict rejection makes forward compatibility
   impossible); parsing, schema mapping and the CLI shell are copied and will drift until a shared
   package exists; the `ODS` code space is permanent from the first release.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The seven founding records were posted to the
+project owner together (Guild Hall question `dcd5f8f3`) with acceptance as the stated fallback, on the
+owner's standing instruction for this milestone: approve founding decisions, ask for changes after. A
+requested change is a superseding record, not an edit here.

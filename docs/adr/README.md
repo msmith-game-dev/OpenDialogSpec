@@ -7,13 +7,13 @@ Status: **Proposed** (awaiting `/adr-review`) · **Accepted** · **Rejected** ·
 
 | # | Title | Status | Date |
 |---|---|---|---|
-| [0001](0001-adopt-openquestspec-conventions.md) | Adopt OpenQuestSpec's format and toolchain conventions, one by one | Proposed | 2026-12-03 |
-| [0002](0002-adopt-family-references.md) | Cross-specification references — defer to OpenGameSpec ADR-0004 | Proposed | 2026-12-03 |
-| [0003](0003-declarative-conditions-and-effects.md) | Conditions and effects are a declarative vocabulary | Proposed | 2026-12-03 |
-| [0004](0004-presentation-emotion-only.md) | Presentation — emotion is core; the rest are extensions | Proposed | 2026-12-03 |
-| [0005](0005-localization-inline-text-stable-keys.md) | Localization — inline source text, stable keys | Proposed | 2026-12-03 |
-| [0006](0006-document-shape-and-execution.md) | A cast and a set of dialogs; node graphs with a defined execution model | Proposed | 2026-12-03 |
-| [0007](0007-generated-runner-holds-no-saved-state.md) | The generated runner uses two interfaces and holds no saved state | Proposed | 2026-12-03 |
+| [0001](0001-adopt-openquestspec-conventions.md) | Adopt OpenQuestSpec's format and toolchain conventions, one by one | Accepted | 2026-12-03 |
+| [0002](0002-adopt-family-references.md) | Cross-specification references — defer to OpenGameSpec ADR-0004 | Accepted | 2026-12-03 |
+| [0003](0003-declarative-conditions-and-effects.md) | Conditions and effects are a declarative vocabulary | Accepted | 2026-12-03 |
+| [0004](0004-presentation-emotion-only.md) | Presentation — emotion is core; the rest are extensions | Accepted | 2026-12-03 |
+| [0005](0005-localization-inline-text-stable-keys.md) | Localization — inline source text, stable keys | Accepted | 2026-12-03 |
+| [0006](0006-document-shape-and-execution.md) | A cast and a set of dialogs; node graphs with a defined execution model | Accepted | 2026-12-03 |
+| [0007](0007-generated-runner-holds-no-saved-state.md) | The generated runner uses two interfaces and holds no saved state | Accepted | 2026-12-03 |
 
 The prior-art survey these records cite is [`docs/prior-art-survey.md`](../prior-art-survey.md).
 

@@ -1,6 +1,7 @@
 # ADR-0003: Conditions and effects are a declarative vocabulary, not an expression language
 
-- **Status:** Proposed
+- **Status:** Accepted
+- **Decided:** 2026-12-03
 - **Date:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 - **Driven by:** Arcanus Legends' dialogue: time-of-day greetings (`DialogHours`), quest-step lines in
@@ -77,3 +78,10 @@ number the host supplies (ADR-0006).
 - Negative: anything outside the vocabulary needs a new draft or a vendor-kind `state` reference
   (`x-arcanus-rune:forge` `is: owned`) answered by the host; arithmetic ("gold ≥ price × 2") is not
   expressible; `signal` is an escape hatch whose `params` no tool can check.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The seven founding records were posted to the
+project owner together (Guild Hall question `dcd5f8f3`) with acceptance as the stated fallback, on the
+owner's standing instruction for this milestone: approve founding decisions, ask for changes after. A
+requested change is a superseding record, not an edit here.

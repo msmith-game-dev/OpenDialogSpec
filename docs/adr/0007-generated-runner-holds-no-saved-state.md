@@ -1,6 +1,7 @@
 # ADR-0007: The generated runner talks to the game through two interfaces and holds no saved state
 
-- **Status:** Proposed
+- **Status:** Accepted
+- **Decided:** 2026-12-03
 - **Date:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 
@@ -40,3 +41,10 @@ nothing between conversations today.
   fake interfaces; Arcanus adapts its existing systems in two small classes.
 - Negative: the game must implement every condition and effect verb (seven calls), even ones it does
   not use yet; mid-conversation saves are not possible.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The seven founding records were posted to the
+project owner together (Guild Hall question `dcd5f8f3`) with acceptance as the stated fallback, on the
+owner's standing instruction for this milestone: approve founding decisions, ask for changes after. A
+requested change is a superseding record, not an edit here.

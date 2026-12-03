@@ -1,6 +1,7 @@
 # ADR-0006: A document is a cast and a set of dialogs; a dialog is a graph of nodes with a defined execution model
 
-- **Status:** Proposed
+- **Status:** Accepted
+- **Decided:** 2026-12-03
 - **Date:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 - **Driven by:** Arcanus Legends' dialogue assets (`ScriptableObjects/NPC/Dialogs/`): per-NPC everyday
@@ -64,3 +65,10 @@ than nothing" rule, written as data.
   on what a document does.
 - Negative: no weave/gather convenience; a long branching scene needs many named nodes; the
   everyday-selection rule (priority, then id) is a rule some games will want different.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The seven founding records were posted to the
+project owner together (Guild Hall question `dcd5f8f3`) with acceptance as the stated fallback, on the
+owner's standing instruction for this milestone: approve founding decisions, ask for changes after. A
+requested change is a superseding record, not an edit here.
