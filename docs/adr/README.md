@@ -7,21 +7,20 @@ Status: **Proposed** (awaiting `/adr-review`) · **Accepted** · **Rejected** ·
 
 | # | Title | Status | Date |
 |---|---|---|---|
+| [0001](0001-adopt-openquestspec-conventions.md) | Adopt OpenQuestSpec's format and toolchain conventions, one by one | Proposed | 2026-12-03 |
+| [0002](0002-adopt-family-references.md) | Cross-specification references — defer to OpenGameSpec ADR-0004 | Proposed | 2026-12-03 |
+| [0003](0003-declarative-conditions-and-effects.md) | Conditions and effects are a declarative vocabulary | Proposed | 2026-12-03 |
+| [0004](0004-presentation-emotion-only.md) | Presentation — emotion is core; the rest are extensions | Proposed | 2026-12-03 |
+| [0005](0005-localization-inline-text-stable-keys.md) | Localization — inline source text, stable keys | Proposed | 2026-12-03 |
+| [0006](0006-document-shape-and-execution.md) | A cast and a set of dialogs; node graphs with a defined execution model | Proposed | 2026-12-03 |
+| [0007](0007-generated-runner-holds-no-saved-state.md) | The generated runner uses two interfaces and holds no saved state | Proposed | 2026-12-03 |
 
-_No records yet._
+The prior-art survey these records cite is [`docs/prior-art-survey.md`](../prior-art-survey.md).
 
 ## What belongs here
 
 Decisions binding **this** specification. Decisions binding the whole family belong in
 [OpenGameSpec](https://github.com/msmith-game-dev/OpenGameSpec/tree/main/docs/adr).
-
-The family conventions listed in [README.md](../../README.md) are **observed, not binding** — they
-were decided in OpenQuestSpec's own records, which bind OpenQuestSpec and nothing else. This
-repository adopting one of them is a decision worth recording here. So is diverging from one.
-
-Read [OpenQuestSpec's ADRs](https://github.com/msmith-game-dev/OpenQuestSpec/tree/main/docs/adr)
-before proposing anything: several of the arguments this repository will need have already been had
-there, and repeating them without reference wastes the reasoning.
 
 ## Where things live
 
