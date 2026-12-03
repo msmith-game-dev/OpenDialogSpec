@@ -20,6 +20,12 @@ every document written against it.
 - [ ] An accepted ADR on **cross-specification references**, or a recorded decision to defer to the
       family-level record when one exists. Dialogue that cannot start a quest is dialogue nobody
       ships, so this cannot be left implicit.
+      *2026-12-03:* the family-level record now exists as a proposal — OpenGameSpec
+      [ADR-0004](https://github.com/msmith-game-dev/OpenGameSpec/blob/main/docs/adr/0004-cross-specification-references.md),
+      **Proposed**. If it is accepted, this criterion is met by recording a deferral to it rather
+      than by a separate ADR. Under it, effects and conditions are open slots holding qualified
+      references (`quest:wellspring`, `quest-objective:wellspring/talk-to-hesk`, `item:sluice-key`
+      — Arcanus's dialogue needs), and speakers become a kind this specification would define.
 - [ ] An accepted ADR on **conditions and effects**: expression language or declarative vocabulary,
       with the security and portability trade-off stated rather than assumed
 - [ ] An accepted ADR on **presentation data** — whether portraits, camera, timing, and voice-over
