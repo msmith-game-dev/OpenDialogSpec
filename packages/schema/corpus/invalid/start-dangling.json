@@ -1,0 +1,14 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "dialogs": {
+    "d": {
+      "start": "missing",
+      "nodes": {
+        "a": {}
+      }
+    }
+  }
+}

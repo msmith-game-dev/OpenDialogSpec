@@ -1,0 +1,105 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lowkey",
+      "title": "Guide"
+    }
+  },
+  "dialogs": {
+    "talk": {
+      "speaker": "guide",
+      "start": "a",
+      "nodes": {
+        "a": {
+          "lines": [
+            {
+              "text": "Hour.",
+              "when": {
+                "hour": {
+                  "from": 6.5,
+                  "to": 12
+                }
+              }
+            },
+            {
+              "text": "World flag.",
+              "when": {
+                "flag": {
+                  "id": "hesk-rescued"
+                }
+              }
+            },
+            {
+              "text": "Player flag.",
+              "when": {
+                "flag": {
+                  "id": "met-lowkey",
+                  "scope": "player"
+                }
+              }
+            },
+            {
+              "text": "Objective state.",
+              "when": {
+                "state": {
+                  "ref": "quest-objective:tutorial-1/open-chest",
+                  "is": "completed"
+                }
+              }
+            },
+            {
+              "text": "Has one.",
+              "when": {
+                "has": {
+                  "ref": "item:sluice-key"
+                }
+              }
+            },
+            {
+              "text": "Has many.",
+              "when": {
+                "has": {
+                  "ref": "currency:magic-crystal",
+                  "count": 50
+                }
+              }
+            },
+            {
+              "text": "Composed.",
+              "when": {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "flag": {
+                          "id": "a"
+                        }
+                      },
+                      {
+                        "not": {
+                          "flag": {
+                            "id": "b"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "hour": {
+                      "from": 0,
+                      "to": 24
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

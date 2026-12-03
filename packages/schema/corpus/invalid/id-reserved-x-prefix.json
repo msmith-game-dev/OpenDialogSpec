@@ -1,0 +1,14 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "dialogs": {
+    "x-dialog": {
+      "start": "a",
+      "nodes": {
+        "a": {}
+      }
+    }
+  }
+}

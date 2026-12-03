@@ -1,0 +1,15 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "t",
+    "x-studio": 1
+  },
+  "dialogs": {
+    "d": {
+      "start": "a",
+      "nodes": {
+        "a": {}
+      }
+    }
+  }
+}

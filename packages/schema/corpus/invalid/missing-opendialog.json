@@ -1,0 +1,13 @@
+{
+  "info": {
+    "title": "t"
+  },
+  "dialogs": {
+    "d": {
+      "start": "a",
+      "nodes": {
+        "a": {}
+      }
+    }
+  }
+}

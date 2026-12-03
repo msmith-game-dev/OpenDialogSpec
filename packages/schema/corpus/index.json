@@ -1,11 +1,259 @@
 {
   "corpus": "opendialog-conformance",
-  "specVersion": null,
-  "schema": null,
-  "description": "Conformance corpus for OpenDialogSpec. Empty — no schema exists yet. When it does, this is part of the specification rather than an internal test fixture: any implementation may run it and report conformance, and adding a case can invalidate an existing claim. All paths stay relative to this file so the corpus is self-contained.",
+  "specVersion": "0.1-draft",
+  "schema": "../opendialog-0.1-draft.schema.json",
+  "description": "Conformance corpus for OpenDialogSpec 0.1-draft. Part of the specification, not an internal test fixture: any implementation may run it and report conformance, and adding a case can invalidate an existing claim. Every case is a catalogue of one document. SEM-8 (ids unique per kind across a catalogue) needs two documents and is not covered here. All paths are relative to this file.",
   "layers": {
     "schema": "Detectable by a stock JSON Schema 2020-12 validator against the normative schema alone. An implementation that only validates against the schema must reject every case at this layer.",
-    "semantic": "NOT expressible in JSON Schema. Cases at this layer PASS schema validation and are still invalid. An implementation must run its own pass to reject them. Reporting these as valid is conformant to the schema but not to the specification."
+    "semantic": "NOT expressible in JSON Schema. Cases at this layer PASS schema validation and are still invalid. An implementation must run its own pass to reject them."
   },
-  "cases": []
+  "cases": [
+    {
+      "file": "valid/minimal.json",
+      "expect": "valid",
+      "note": "The smallest document the specification permits: version, a title, one dialog whose start node has no lines and no exit, so it ends at once. A dialog with no lines needs no speaker."
+    },
+    {
+      "file": "valid/everyday-greetings.json",
+      "expect": "valid",
+      "note": "Arcanus-style time-of-day greetings: a random branch over cases gated by hour windows (one wrapping past midnight), with otherwise pointing at an ungated random branch so the speaker never says nothing."
+    },
+    {
+      "file": "valid/choices-and-services.json",
+      "expect": "valid",
+      "note": "An option dialog: choices that open a service, lead to other nodes, are gated by a quest state, or end the dialog; the node next is the fallback when every choice is gated off."
+    },
+    {
+      "file": "valid/conditions-every-kind.json",
+      "expect": "valid",
+      "note": "Every condition in the vocabulary, including fractional hours, both flag scopes, the full-day window 0-24, and nested all/any/not."
+    },
+    {
+      "file": "valid/effects-every-kind.json",
+      "expect": "valid",
+      "note": "Every effect in the vocabulary, applied in array order on entering the node. signal params are unconstrained."
+    },
+    {
+      "file": "valid/extensions-all-locations.json",
+      "expect": "valid",
+      "note": "An x- extension at each of the six permitted locations: document root, speaker, dialog, node, line, choice. Values may be any JSON and are never interpreted."
+    },
+    {
+      "file": "valid/reference-forms.json",
+      "expect": "valid",
+      "note": "The open-slot forms of OpenGameSpec ADR-0004: own kinds resolved, a foreign family kind unchecked (valid in an open run), a vendor kind with an opaque id, an unqualified host string. A typed speaker slot accepts a redundant speaker: qualifier."
+    },
+    {
+      "file": "valid/scripted-entry-nodes.json",
+      "expect": "valid",
+      "note": "A scripted dialog (not everyday) whose nodes are entry points the game starts by id, one line spoken by another speaker, and an explicit line id."
+    },
+    {
+      "file": "valid/language-and-line-ids.json",
+      "expect": "valid",
+      "note": "info.language declares the source language; explicit line and choice ids are stable translation keys; a choice without one gets a derived key. Non-ASCII text."
+    },
+    {
+      "file": "valid/choice-without-exit-ends.json",
+      "expect": "valid",
+      "note": "A choice with no next ends the dialog when picked. Recorded because no exit is easy to read as an error and is not one."
+    },
+    {
+      "file": "invalid/missing-opendialog.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "No version declaration. A validator must not guess which rules apply."
+    },
+    {
+      "file": "invalid/wrong-version.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A version this schema does not implement must be rejected."
+    },
+    {
+      "file": "invalid/unknown-field.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "An unrecognised field without the x- prefix. Silently ignoring it would turn a typo into data loss."
+    },
+    {
+      "file": "invalid/extension-in-info.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "info is not one of the six extension locations."
+    },
+    {
+      "file": "invalid/extension-in-condition.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Conditions are a closed vocabulary and carry no extensions: an x- key is an unknown condition, not a vendor escape."
+    },
+    {
+      "file": "invalid/id-not-kebab.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Dialog id is not kebab-case. Generated type names derive from ids."
+    },
+    {
+      "file": "invalid/id-reserved-x-prefix.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A dialog id beginning x- is reserved so id space and extension space cannot collide. Rejected here as an invalid key, not accepted as an extension."
+    },
+    {
+      "file": "invalid/dialog-missing-start.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A dialog has no start node."
+    },
+    {
+      "file": "invalid/condition-two-keys.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A condition has exactly one key. Two keys would need an implicit and/or, which all/any make explicit."
+    },
+    {
+      "file": "invalid/condition-unknown-key.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Not in the condition vocabulary."
+    },
+    {
+      "file": "invalid/effect-unknown-verb.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Not in the effect vocabulary; signal is the sanctioned escape."
+    },
+    {
+      "file": "invalid/hour-out-of-range.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Hours are 0-24."
+    },
+    {
+      "file": "invalid/branch-and-choices.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A node has at most one of choices and branch."
+    },
+    {
+      "file": "invalid/branch-and-next.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "branch has its own fallback (otherwise); next beside it would be a second exit."
+    },
+    {
+      "file": "invalid/branch-select-unknown.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "select is first or random."
+    },
+    {
+      "file": "invalid/reference-bad-qualified.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A colon makes a reference qualified, and a qualified family reference needs a kebab-case kind and id-path. Host ids containing a colon must be written as vendor kinds."
+    },
+    {
+      "file": "invalid/speaker-wrong-kind.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A typed speaker slot accepts a bare id or a speaker: qualifier, not another kind."
+    },
+    {
+      "file": "invalid/line-empty-text.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A line says something."
+    },
+    {
+      "file": "invalid/emotion-not-kebab.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Emotions are an open vocabulary but kebab-case."
+    },
+    {
+      "file": "invalid/count-zero.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Counts are at least 1."
+    },
+    {
+      "file": "invalid/start-dangling.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-1",
+      "note": "start names no node of the dialog. PASSES schema validation: JSON Schema cannot check that a string resolves to a sibling key."
+    },
+    {
+      "file": "invalid/next-dangling.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-1",
+      "note": "next names no node of the dialog. Node references are dialog-local."
+    },
+    {
+      "file": "invalid/choice-next-dangling.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-1",
+      "note": "A choice leads to a node that does not exist."
+    },
+    {
+      "file": "invalid/speaker-unknown.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-2",
+      "note": "The dialog speaker names no speaker in the catalogue."
+    },
+    {
+      "file": "invalid/line-without-speaker.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-3",
+      "note": "A line with no speaker of its own in a dialog with no default speaker."
+    },
+    {
+      "file": "invalid/everyday-without-speaker.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-3",
+      "note": "An everyday dialog is picked by speaker, so it must name one."
+    },
+    {
+      "file": "invalid/hour-window-empty.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-4",
+      "note": "from = to is an empty window that never holds. Arcanus DialogHours treats it the same way; a full day is 0-24."
+    },
+    {
+      "file": "invalid/line-id-duplicate.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-5",
+      "note": "Line and choice ids share one key space per dialog: two strings with one translation key would share a translation."
+    },
+    {
+      "file": "invalid/automatic-cycle.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-6",
+      "note": "Two nodes with no lines and no choices lead to each other, so the runner would loop without ever waiting for the player."
+    },
+    {
+      "file": "invalid/automatic-self-loop.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-6",
+      "note": "The degenerate one-node cycle. A check comparing only distinct nodes misses it."
+    },
+    {
+      "file": "invalid/own-reference-dangling.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-7",
+      "note": "A qualified reference to a kind this specification defines must resolve in the catalogue, even in an open slot."
+    }
+  ]
 }

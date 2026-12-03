@@ -1,0 +1,73 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "speakers": {
+    "penny": {
+      "name": "Penny",
+      "title": "Merchant",
+      "character": "x-arcanus-npc:zone1penny"
+    }
+  },
+  "dialogs": {
+    "merchant-menu": {
+      "speaker": "penny",
+      "everyday": true,
+      "priority": 1,
+      "start": "menu",
+      "nodes": {
+        "menu": {
+          "lines": [
+            {
+              "text": "What can I do for you?"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Show me your wares.",
+              "effects": [
+                {
+                  "open": "x-arcanus-service:merchant"
+                }
+              ]
+            },
+            {
+              "text": "Tell me about the village.",
+              "next": "talk"
+            },
+            {
+              "text": "Any news of the well?",
+              "when": {
+                "state": {
+                  "ref": "quest:wellspring",
+                  "is": "active"
+                }
+              },
+              "next": "well"
+            },
+            {
+              "text": "Goodbye."
+            }
+          ],
+          "next": "talk"
+        },
+        "talk": {
+          "lines": [
+            {
+              "text": "It grows every day."
+            }
+          ]
+        },
+        "well": {
+          "lines": [
+            {
+              "text": "Hesk knows more than I do.",
+              "emotion": "sad"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

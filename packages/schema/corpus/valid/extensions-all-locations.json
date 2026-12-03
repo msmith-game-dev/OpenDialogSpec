@@ -1,0 +1,39 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "x-studio-build": 42,
+  "speakers": {
+    "guide": {
+      "name": "Lowkey",
+      "x-studio-portrait": "lowkey.png"
+    }
+  },
+  "dialogs": {
+    "talk": {
+      "speaker": "guide",
+      "start": "a",
+      "x-studio-camera": {
+        "shot": "close"
+      },
+      "nodes": {
+        "a": {
+          "x-studio-music": "calm",
+          "lines": [
+            {
+              "text": "Hi.",
+              "x-studio-voice": "vo_001"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Bye.",
+              "x-studio-hotkey": "Esc"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

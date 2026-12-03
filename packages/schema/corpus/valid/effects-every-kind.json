@@ -1,0 +1,75 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lowkey",
+      "title": "Guide"
+    }
+  },
+  "dialogs": {
+    "talk": {
+      "speaker": "guide",
+      "start": "a",
+      "nodes": {
+        "a": {
+          "effects": [
+            {
+              "start": "quest:wellspring"
+            },
+            {
+              "complete": "quest-objective:wellspring/talk-to-hesk"
+            },
+            {
+              "open": "x-arcanus-service:well"
+            },
+            {
+              "setFlag": {
+                "id": "hesk-met"
+              }
+            },
+            {
+              "setFlag": {
+                "id": "tutorial-hint",
+                "scope": "player",
+                "value": false
+              }
+            },
+            {
+              "give": {
+                "ref": "item:sluice-key"
+              }
+            },
+            {
+              "take": {
+                "ref": "currency:magic-crystal",
+                "count": 10
+              }
+            },
+            {
+              "signal": {
+                "type": "play-cutscene",
+                "params": {
+                  "name": "well-opens",
+                  "skippable": true
+                }
+              }
+            },
+            {
+              "signal": {
+                "type": "shake-camera"
+              }
+            }
+          ],
+          "lines": [
+            {
+              "text": "Done."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

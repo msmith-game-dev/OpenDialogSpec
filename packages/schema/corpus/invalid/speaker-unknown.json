@@ -1,0 +1,27 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lowkey",
+      "title": "Guide"
+    }
+  },
+  "dialogs": {
+    "d": {
+      "speaker": "brooke",
+      "start": "a",
+      "nodes": {
+        "a": {
+          "lines": [
+            {
+              "text": "Hi."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

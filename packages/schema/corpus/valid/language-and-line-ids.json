@@ -1,0 +1,39 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus",
+    "language": "fr-CA",
+    "version": "2"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lowkey",
+      "title": "Guide"
+    }
+  },
+  "dialogs": {
+    "talk": {
+      "speaker": "guide",
+      "start": "a",
+      "nodes": {
+        "a": {
+          "lines": [
+            {
+              "id": "bonjour",
+              "text": "Bonjour ! Ça va ?"
+            }
+          ],
+          "choices": [
+            {
+              "id": "oui",
+              "text": "Oui."
+            },
+            {
+              "text": "Non."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

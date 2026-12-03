@@ -1,0 +1,59 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "speakers": {
+    "quill": {
+      "name": "Quill",
+      "title": "Librarian"
+    },
+    "player": {
+      "name": "You"
+    }
+  },
+  "dialogs": {
+    "quill-challenge": {
+      "speaker": "quill",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "lines": [
+            {
+              "id": "quill-intro",
+              "text": "Is someone there? I am Quill.",
+              "emotion": "surprised"
+            },
+            {
+              "text": "Would you lend a hand?"
+            }
+          ]
+        },
+        "reached-glasses": {
+          "effects": [
+            {
+              "complete": "quest-objective:challenge-rune-quill/quill-reached-glasses"
+            }
+          ],
+          "lines": [
+            {
+              "text": "I can finally see!",
+              "emotion": "happy"
+            }
+          ]
+        },
+        "panel-powered": {
+          "lines": [
+            {
+              "text": "Let's get out of here!"
+            },
+            {
+              "speaker": "player",
+              "text": "Lead the way."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/msmith-game-dev/OpenDialogSpec/main/packages/schema/opendialog-0.1-draft.schema.json",
+  "title": "OpenDialogSpec Document (0.1-draft)",
+  "description": "The normative schema for an OpenDialogSpec dialogue document. Structural validity is defined entirely by this schema; the semantic rules SEM-1 to SEM-7 sit outside it and are described in SPECIFICATION.md. DRAFT: no compatibility is promised between draft versions.",
+  "type": "object",
+  "required": ["opendialog", "info", "dialogs"],
+  "properties": {
+    "opendialog": {
+      "description": "The specification version this document targets. A validator that does not know this version must reject the document rather than guess.",
+      "const": "0.1-draft"
+    },
+    "info": { "$ref": "#/$defs/info" },
+    "speakers": {
+      "description": "The cast, keyed by speaker id (kind 'speaker'). Keys are ids, not extension fields.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/speaker" }
+    },
+    "dialogs": {
+      "description": "Dialogs, keyed by dialog id (kind 'dialog').",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/dialog" }
+    }
+  },
+  "patternProperties": {
+    "^x-": { "description": "Vendor extension. Contents are unconstrained and are never interpreted by the toolchain." }
+  },
+  "additionalProperties": false,
+
+  "$defs": {
+    "id": {
+      "$comment": "pattern + not/pattern rather than a negative lookahead, so validators built on RE2 can compile it.",
+      "description": "An authored identifier: kebab-case, not beginning with 'x-'.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "not": { "pattern": "^x-" }
+    },
+
+    "speakerRef": {
+      "description": "A typed slot holding a speaker id. A redundant matching qualifier ('speaker:brooke') is accepted (OpenGameSpec ADR-0004). Whether it names a speaker in the catalogue is SEM-2.",
+      "type": "string",
+      "pattern": "^(speaker:)?[a-z0-9]+(-[a-z0-9]+)*$",
+      "not": { "pattern": "^(speaker:)?x-" }
+    },
+
+    "nodeId": {
+      "description": "A typed slot holding the id of a node in the SAME dialog. Whether it resolves is SEM-1.",
+      "$ref": "#/$defs/id"
+    },
+
+    "reference": {
+      "$comment": "OpenGameSpec ADR-0004 open-slot grammar: a family kind with a kebab-case id-path, a vendor kind (x-...) with an opaque id, or an unqualified string with no colon (opaque host data).",
+      "description": "An open slot (OpenGameSpec ADR-0004). 'quest:wellspring', 'quest-objective:tutorial-1/open-chest', 'item:sluice-key', 'x-arcanus-service:merchant', or an unqualified host string.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^([a-z0-9]+(-[a-z0-9]+)*:[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)*|x-[a-z0-9]+(-[a-z0-9]+)*:.+|[^:]+)$"
+    },
+
+    "kebab": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+
+    "text": {
+      "description": "Player-facing text in the document's source language (info.language). Plain text: no markup is defined.",
+      "type": "string",
+      "minLength": 1
+    },
+
+    "info": {
+      "description": "Document metadata. Permits no 'x-' extensions.",
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "version": {
+          "description": "The version of this content. Unrelated to 'opendialog'.",
+          "type": "string",
+          "minLength": 1
+        },
+        "description": { "type": "string" },
+        "language": {
+          "description": "BCP 47 tag of the language every text field is written in (ADR-0005). Default 'en'.",
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "speaker": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "description": "Player-facing name.", "type": "string", "minLength": 1 },
+        "title": { "description": "Player-facing title or role, e.g. 'Mayor'.", "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "character": {
+          "description": "The character this speaker voices, as an open-slot reference — today a vendor kind ('x-arcanus-npc:zone1brooke'), later an NPC specification's kind.",
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "dialog": {
+      "type": "object",
+      "required": ["start", "nodes"],
+      "properties": {
+        "description": { "type": "string" },
+        "speaker": {
+          "description": "Default speaker for lines without one. Required for an everyday dialog (SEM-3).",
+          "$ref": "#/$defs/speakerRef"
+        },
+        "everyday": {
+          "description": "True: this dialog is said when the player talks to its speaker. False (default): scripted, started by id.",
+          "type": "boolean"
+        },
+        "priority": {
+          "description": "Among everyday dialogs of one speaker whose 'when' holds, the highest priority wins; ties go to the lowest id. Default 0.",
+          "type": "integer"
+        },
+        "when": { "$ref": "#/$defs/condition" },
+        "start": { "$ref": "#/$defs/nodeId" },
+        "nodes": {
+          "description": "Nodes, keyed by node id (kind 'dialog-node', id-path 'dialog-id/node-id').",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": { "$ref": "#/$defs/node" }
+        }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "node": {
+      "description": "Effects apply on entry, lines are shown in order, then at most one exit: next, choices (with an optional next as fallback) or branch. No exit ends the dialog.",
+      "type": "object",
+      "properties": {
+        "description": { "type": "string" },
+        "effects": { "$ref": "#/$defs/effects" },
+        "lines": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/line" }
+        },
+        "next": { "$ref": "#/$defs/nodeId" },
+        "choices": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/choice" }
+        },
+        "branch": { "$ref": "#/$defs/branch" }
+      },
+      "dependentSchemas": {
+        "branch": {
+          "$comment": "branch is the only exit when present: it has its own fallback (otherwise).",
+          "type": "object",
+          "properties": { "choices": false, "next": false }
+        }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "line": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "id": {
+          "description": "Stable key for translation (ADR-0005), unique within the dialog (SEM-5). Derived as dialog/node/index when absent.",
+          "$ref": "#/$defs/id"
+        },
+        "speaker": { "$ref": "#/$defs/speakerRef" },
+        "text": { "$ref": "#/$defs/text" },
+        "emotion": {
+          "description": "Open vocabulary (ADR-0004). Recommended: neutral, happy, sad, angry, surprised, afraid, thinking. Absent means neutral.",
+          "$ref": "#/$defs/kebab"
+        },
+        "when": { "$ref": "#/$defs/condition" }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "choice": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "text": { "$ref": "#/$defs/text" },
+        "when": { "$ref": "#/$defs/condition" },
+        "effects": { "$ref": "#/$defs/effects" },
+        "next": { "$ref": "#/$defs/nodeId" }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "branch": {
+      "type": "object",
+      "required": ["select", "cases"],
+      "properties": {
+        "select": {
+          "description": "first: the first case whose 'when' holds. random: one of them, with a number the host supplies.",
+          "enum": ["first", "random"]
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["next"],
+            "properties": {
+              "when": { "$ref": "#/$defs/condition" },
+              "next": { "$ref": "#/$defs/nodeId" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "otherwise": { "$ref": "#/$defs/nodeId" }
+      },
+      "additionalProperties": false
+    },
+
+    "flag": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "description": "Flag name; host data, any non-empty string.", "type": "string", "minLength": 1 },
+        "scope": { "description": "Default 'world'.", "enum": ["world", "player"] }
+      },
+      "additionalProperties": false
+    },
+
+    "condition": {
+      "description": "Exactly one key from a closed vocabulary (ADR-0003).",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "hour": {
+          "description": "The host's hour of day h (0 <= h < 24) is in [from, to); wraps past midnight when from > to. from = to is SEM-4.",
+          "type": "object",
+          "required": ["from", "to"],
+          "properties": {
+            "from": { "type": "number", "minimum": 0, "exclusiveMaximum": 24 },
+            "to": { "type": "number", "minimum": 0, "maximum": 24 }
+          },
+          "additionalProperties": false
+        },
+        "flag": { "$ref": "#/$defs/flag" },
+        "state": {
+          "type": "object",
+          "required": ["ref", "is"],
+          "properties": {
+            "ref": { "$ref": "#/$defs/reference" },
+            "is": { "description": "Open vocabulary; see SPECIFICATION.md for recommended values per kind.", "$ref": "#/$defs/kebab" }
+          },
+          "additionalProperties": false
+        },
+        "has": {
+          "type": "object",
+          "required": ["ref"],
+          "properties": {
+            "ref": { "$ref": "#/$defs/reference" },
+            "count": { "description": "Default 1.", "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": false
+        },
+        "all": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/condition" } },
+        "any": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/condition" } },
+        "not": { "$ref": "#/$defs/condition" }
+      },
+      "additionalProperties": false
+    },
+
+    "effects": {
+      "description": "Applied in array order.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/effect" }
+    },
+
+    "effect": {
+      "description": "Exactly one key from a closed vocabulary (ADR-0003). Effects request; the host decides.",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "start": { "$ref": "#/$defs/reference" },
+        "complete": { "$ref": "#/$defs/reference" },
+        "open": { "$ref": "#/$defs/reference" },
+        "setFlag": {
+          "type": "object",
+          "required": ["id"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "scope": { "enum": ["world", "player"] },
+            "value": { "description": "Default true; false clears the flag.", "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "give": { "$ref": "#/$defs/amount" },
+        "take": { "$ref": "#/$defs/amount" },
+        "signal": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "$ref": "#/$defs/kebab" },
+            "params": { "description": "Unconstrained; meaning belongs to the host.", "type": "object" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "amount": {
+      "type": "object",
+      "required": ["ref"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/reference" },
+        "count": { "description": "Default 1.", "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

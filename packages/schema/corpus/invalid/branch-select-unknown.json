@@ -1,0 +1,37 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lowkey",
+      "title": "Guide"
+    }
+  },
+  "dialogs": {
+    "talk": {
+      "speaker": "guide",
+      "start": "a",
+      "nodes": {
+        "a": {
+          "branch": {
+            "select": "weighted",
+            "cases": [
+              {
+                "next": "b"
+              }
+            ]
+          }
+        },
+        "b": {
+          "lines": [
+            {
+              "text": "Hi."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

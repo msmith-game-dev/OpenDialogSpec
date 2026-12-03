@@ -1,0 +1,20 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "dialogs": {
+    "d": {
+      "start": "a",
+      "nodes": {
+        "a": {
+          "lines": [
+            {
+              "text": "Who says this?"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

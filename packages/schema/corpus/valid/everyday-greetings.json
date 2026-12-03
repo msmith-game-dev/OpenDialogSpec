@@ -1,0 +1,98 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lowkey",
+      "title": "Guide"
+    }
+  },
+  "dialogs": {
+    "guide-everyday": {
+      "speaker": "guide",
+      "everyday": true,
+      "start": "greet",
+      "nodes": {
+        "greet": {
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "when": {
+                  "hour": {
+                    "from": 4,
+                    "to": 12
+                  }
+                },
+                "next": "morning"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 12,
+                    "to": 18
+                  }
+                },
+                "next": "midday"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 18,
+                    "to": 4
+                  }
+                },
+                "next": "evening"
+              }
+            ],
+            "otherwise": "anytime"
+          }
+        },
+        "anytime": {
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "next": "morning"
+              },
+              {
+                "next": "midday"
+              },
+              {
+                "next": "evening"
+              }
+            ]
+          }
+        },
+        "morning": {
+          "lines": [
+            {
+              "text": "Good morning!",
+              "emotion": "happy"
+            },
+            {
+              "text": "Ready to learn something new?"
+            }
+          ]
+        },
+        "midday": {
+          "lines": [
+            {
+              "text": "Midday already."
+            }
+          ]
+        },
+        "evening": {
+          "lines": [
+            {
+              "text": "The night is calm.",
+              "emotion": "thinking"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "dialogs": {
+    "d": {
+      "speaker": "item:brooke",
+      "start": "a",
+      "nodes": {
+        "a": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lowkey",
+      "title": "Guide"
+    }
+  },
+  "dialogs": {
+    "talk": {
+      "speaker": "speaker:guide",
+      "start": "a",
+      "nodes": {
+        "a": {
+          "lines": [
+            {
+              "text": "Own kind, resolved.",
+              "when": {
+                "state": {
+                  "ref": "dialog-node:talk/b",
+                  "is": "seen"
+                }
+              }
+            },
+            {
+              "text": "Own dialog kind, resolved.",
+              "when": {
+                "state": {
+                  "ref": "dialog:talk",
+                  "is": "seen"
+                }
+              }
+            },
+            {
+              "text": "Foreign family kind, unchecked.",
+              "when": {
+                "state": {
+                  "ref": "quest:not-in-this-catalogue",
+                  "is": "completed"
+                }
+              }
+            },
+            {
+              "text": "Vendor kind, never resolved.",
+              "when": {
+                "state": {
+                  "ref": "x-arcanus-rune:Forge Rune #1",
+                  "is": "owned"
+                }
+              }
+            },
+            {
+              "text": "Unqualified, opaque host data.",
+              "when": {
+                "has": {
+                  "ref": "Library.Key_02"
+                }
+              }
+            }
+          ],
+          "next": "b"
+        },
+        "b": {
+          "lines": [
+            {
+              "text": "Typed slot with a redundant qualifier.",
+              "speaker": "speaker:guide"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

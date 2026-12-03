@@ -1,0 +1,2138 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Arcanus Legends — NPC dialogue",
+    "version": "2026-12-03",
+    "language": "en",
+    "description": "Every dialog in Arcanus Legends as of 2026-12-03, converted from its ScriptableObjects: eight everyday NPC dialogs (time-of-day greetings), the Paige and Quill challenge dialogs (nodes named after the quest objectives they belong to) and one cinematic dialog. Speaker ids are the game's NPC ids. x-arcanus-utility carries the NPCUtility flags until an NPC specification owns services."
+  },
+  "x-arcanus-source": "Assets/Arcanus Legends/ScriptableObjects/NPC",
+  "speakers": {
+    "zone1axel": {
+      "name": "Axel",
+      "title": "Warehouse",
+      "character": "x-arcanus-npc:zone1axel",
+      "x-arcanus-utility": 32
+    },
+    "zone1brooke": {
+      "name": "Brooke",
+      "title": "Mayor",
+      "character": "x-arcanus-npc:zone1brooke",
+      "x-arcanus-utility": 16
+    },
+    "zone1lowkey": {
+      "name": "Lowkey",
+      "title": "Guide",
+      "character": "x-arcanus-npc:zone1lowkey",
+      "x-arcanus-utility": 0
+    },
+    "zone1paige": {
+      "name": "Paige",
+      "title": "Librarian",
+      "character": "x-arcanus-npc:zone1paige",
+      "x-arcanus-utility": 8
+    },
+    "zone1penny": {
+      "name": "Penny",
+      "title": "Merchant",
+      "character": "x-arcanus-npc:zone1penny",
+      "x-arcanus-utility": 1
+    },
+    "zone1pierre": {
+      "name": "Pierre",
+      "title": "Builder",
+      "character": "x-arcanus-npc:zone1pierre",
+      "x-arcanus-utility": 0
+    },
+    "zone1quill": {
+      "name": "Quill",
+      "title": "Librarian",
+      "character": "x-arcanus-npc:zone1quill",
+      "x-arcanus-utility": 2
+    },
+    "zone1shelby": {
+      "name": "Shelby",
+      "title": "Warehouse",
+      "character": "x-arcanus-npc:zone1shelby",
+      "x-arcanus-utility": 32
+    },
+    "zone1willow": {
+      "name": "Willow",
+      "title": "Retired Druid",
+      "character": "x-arcanus-npc:zone1willow",
+      "x-arcanus-utility": 4
+    }
+  },
+  "dialogs": {
+    "zone1brooke": {
+      "description": "Brooke's everyday dialog (asset BrookeDialog.asset).",
+      "speaker": "zone1brooke",
+      "everyday": true,
+      "start": "greet",
+      "nodes": {
+        "morning-greeting": {
+          "lines": [
+            {
+              "text": "Good morning! Let’s review the town’s progress and see how we’re doing."
+            },
+            {
+              "text": "The early hours are perfect for assessing our growth and planning for improvements."
+            },
+            {
+              "text": "Is there a particular area of the town you’re interested in discussing today?"
+            },
+            {
+              "text": "Let’s start the day with a look at how far we’ve come and what’s next on the agenda."
+            }
+          ]
+        },
+        "midday-greeting": {
+          "lines": [
+            {
+              "text": "Midday is a great time to check on the town’s stats and progress."
+            },
+            {
+              "text": "The sun is high, and so is our town’s development."
+            },
+            {
+              "text": "Are there any specific stats or aspects of the town’s growth you’d like to review?"
+            },
+            {
+              "text": "Let’s use this time to ensure everything is on track and make any necessary adjustments."
+            }
+          ]
+        },
+        "afternoon-greeting": {
+          "lines": [
+            {
+              "text": "Evening is a good time to reflect on the town’s progress and plan for future improvements."
+            },
+            {
+              "text": "As the day winds down, it’s a perfect moment to evaluate our achievements and set new goals."
+            },
+            {
+              "text": "Do you have any thoughts on how we can continue to enhance our town’s development?"
+            },
+            {
+              "text": "Let’s make sure we’re prepared for the challenges and opportunities of tomorrow."
+            }
+          ]
+        },
+        "evening-greeting": {
+          "lines": [
+            {
+              "text": "Late night is a quiet time to review the town’s stats and plan ahead."
+            },
+            {
+              "text": "The tranquility of the night allows for focused reflection on our town’s progress."
+            },
+            {
+              "text": "Are there any late-night insights or plans you’d like to consider for the town’s future?"
+            },
+            {
+              "text": "Let’s use this peaceful time to strategize and ensure our town continues to thrive."
+            }
+          ]
+        },
+        "anytime-greeting1": {
+          "lines": [
+            {
+              "text": "Welcome! I’m here to provide updates on the town’s progress and stats."
+            },
+            {
+              "text": "Feel free to ask about any specific aspects of the town’s development or our current achievements."
+            },
+            {
+              "text": "I’m dedicated to helping you understand and improve our town’s growth and success."
+            },
+            {
+              "text": "Let’s ensure everything is on track and that we’re ready for the next steps."
+            }
+          ]
+        },
+        "anytime-greeting2": {
+          "lines": [
+            {
+              "text": "Checking the town’s stats is essential for keeping everything running smoothly."
+            },
+            {
+              "text": "I can provide updates on how we’re progressing and what areas might need attention."
+            },
+            {
+              "text": "Let me know if you have any specific questions or need details about our town’s development."
+            },
+            {
+              "text": "Together, we can make sure the town is thriving and meeting its goals."
+            }
+          ]
+        },
+        "anytime-greeting3": {
+          "lines": [
+            {
+              "text": "Each statistic and achievement is a reflection of our town’s growth."
+            },
+            {
+              "text": "I’m here to help you understand and manage all aspects of the town’s progress."
+            },
+            {
+              "text": "Do you have any areas of concern or specific stats you’d like to discuss?"
+            },
+            {
+              "text": "Let’s work together to ensure every aspect of our town is performing at its best."
+            }
+          ]
+        },
+        "anytime-greeting4": {
+          "lines": [
+            {
+              "text": "The town’s progress is a collaborative effort, and I’m here to support that."
+            },
+            {
+              "text": "I’m committed to providing you with all the information you need to make informed decisions about our town’s future."
+            },
+            {
+              "text": "If you have any feedback or suggestions on how we can improve, feel free to share."
+            },
+            {
+              "text": "Let’s ensure our town continues to grow and succeed with every effort we make."
+            }
+          ]
+        },
+        "anytime-greeting5": {
+          "lines": [
+            {
+              "text": "Every update and stat contributes to our town’s success."
+            },
+            {
+              "text": "I’m here to make sure you have all the information needed to keep our development on track."
+            },
+            {
+              "text": "Let me know if there’s anything specific you need help with regarding the town’s progress."
+            },
+            {
+              "text": "Together, we’ll ensure our town remains a thriving and successful community."
+            }
+          ]
+        },
+        "greet": {
+          "description": "Arcanus NPCGenericDialogSequence: one entry at random among those that are anytime or in their hour window.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "when": {
+                  "hour": {
+                    "from": 4,
+                    "to": 24
+                  }
+                },
+                "next": "morning-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 12,
+                    "to": 24
+                  }
+                },
+                "next": "midday-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 18,
+                    "to": 24
+                  }
+                },
+                "next": "afternoon-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 22,
+                    "to": 24
+                  }
+                },
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ],
+            "otherwise": "any"
+          }
+        },
+        "any": {
+          "description": "No entry covers this hour: say any of them rather than nothing.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "next": "morning-greeting"
+              },
+              {
+                "next": "midday-greeting"
+              },
+              {
+                "next": "afternoon-greeting"
+              },
+              {
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "zone1lowkey": {
+      "description": "Lowkey's everyday dialog (asset LowkeyDialog.asset).",
+      "speaker": "zone1lowkey",
+      "everyday": true,
+      "start": "greet",
+      "nodes": {
+        "morning-greeting": {
+          "lines": [
+            {
+              "text": "Good morning! Ready to learn some new tips and tricks to guide you on your journey?"
+            },
+            {
+              "text": "The start of the day is perfect for picking up new insights and guidance."
+            },
+            {
+              "text": "Do you have any specific questions or areas where you need help?"
+            },
+            {
+              "text": "Let’s make the most of this time to get you prepared for the adventures ahead."
+            }
+          ]
+        },
+        "midday-greeting": {
+          "lines": [
+            {
+              "text": "Midday is a great time to review some useful tips and strategies for your quests."
+            },
+            {
+              "text": "The energy of the day can help you focus on optimizing your gameplay."
+            },
+            {
+              "text": "Is there something specific you’d like to know more about?"
+            },
+            {
+              "text": "Let’s use this time to enhance your skills and knowledge for your journey."
+            }
+          ]
+        },
+        "afternoon-greeting": {
+          "lines": [
+            {
+              "text": "Evening is a perfect time to go over some advanced tips and strategies."
+            },
+            {
+              "text": "As the day winds down, let’s focus on refining your approach and techniques."
+            },
+            {
+              "text": "Do you need any help with specific challenges or strategies?"
+            },
+            {
+              "text": "Let’s make sure you’re fully prepared for any obstacles that may come your way."
+            }
+          ]
+        },
+        "evening-greeting": {
+          "lines": [
+            {
+              "text": "The night is ideal for delving into detailed guidance and tips."
+            },
+            {
+              "text": "The calm of the night is great for deepening your understanding and preparing for complex tasks."
+            },
+            {
+              "text": "Are there any late-night questions or strategies you want to discuss?"
+            },
+            {
+              "text": "Let’s use this quiet time to ensure you’re ready for the most challenging parts of your journey."
+            }
+          ]
+        },
+        "anytime-greeting1": {
+          "lines": [
+            {
+              "text": "Welcome! I’m here to offer guidance and useful tips for your journey."
+            },
+            {
+              "text": "Whether you need general advice or specific strategies, I’m here to help."
+            },
+            {
+              "text": "Feel free to ask about any challenges or areas where you’d like more information."
+            },
+            {
+              "text": "Let’s make sure you’re equipped with the knowledge you need to succeed."
+            }
+          ]
+        },
+        "anytime-greeting2": {
+          "lines": [
+            {
+              "text": "Learning and guidance are key to mastering any quest."
+            },
+            {
+              "text": "I’m here to provide you with tips and advice to enhance your journey."
+            },
+            {
+              "text": "If you have any particular goals or challenges, let me know so I can offer tailored advice."
+            },
+            {
+              "text": "Together, we’ll work on strategies to help you achieve your objectives."
+            }
+          ]
+        },
+        "anytime-greeting3": {
+          "lines": [
+            {
+              "text": "Each piece of advice is meant to empower you on your journey."
+            },
+            {
+              "text": "I’m here to assist with any questions or challenges you might face."
+            },
+            {
+              "text": "Do you need help with a specific quest or aspect of your adventure?"
+            },
+            {
+              "text": "Let’s ensure you’re well-prepared and confident in your approach."
+            }
+          ]
+        },
+        "anytime-greeting4": {
+          "lines": [
+            {
+              "text": "Mastering the game involves understanding and applying useful tips."
+            },
+            {
+              "text": "I’m committed to providing you with the best advice and guidance for your journey."
+            },
+            {
+              "text": "If you have any feedback or need further information, feel free to ask."
+            },
+            {
+              "text": "Let’s work together to refine your skills and strategies for the best possible outcomes."
+            }
+          ]
+        },
+        "anytime-greeting5": {
+          "lines": [
+            {
+              "text": "Every tip and piece of advice is designed to help you succeed."
+            },
+            {
+              "text": "I’m here to support you with any additional guidance you might need."
+            },
+            {
+              "text": "If there’s anything specific you’re struggling with or curious about, just let me know."
+            },
+            {
+              "text": "Let’s ensure you’re fully prepared for all aspects of your journey."
+            }
+          ]
+        },
+        "greet": {
+          "description": "Arcanus NPCGenericDialogSequence: one entry at random among those that are anytime or in their hour window.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "when": {
+                  "hour": {
+                    "from": 4,
+                    "to": 24
+                  }
+                },
+                "next": "morning-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 12,
+                    "to": 24
+                  }
+                },
+                "next": "midday-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 18,
+                    "to": 24
+                  }
+                },
+                "next": "afternoon-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 22,
+                    "to": 24
+                  }
+                },
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ],
+            "otherwise": "any"
+          }
+        },
+        "any": {
+          "description": "No entry covers this hour: say any of them rather than nothing.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "next": "morning-greeting"
+              },
+              {
+                "next": "midday-greeting"
+              },
+              {
+                "next": "afternoon-greeting"
+              },
+              {
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "challenge-rune-paige": {
+      "description": "Paige's challenge dialog (asset PaigeChallengeDialog.asset): scripted, started by the challenge at the node named after the quest objective.",
+      "speaker": "zone1paige",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "lines": [
+            {
+              "text": "You saved me! Thank you!"
+            },
+            {
+              "text": "I found a scroll, this might be useful"
+            },
+            {
+              "text": "I left it in my cell, I will meet you outside"
+            }
+          ]
+        }
+      }
+    },
+    "zone1paige": {
+      "description": "Paige's everyday dialog (asset PaigeDialog.asset).",
+      "speaker": "zone1paige",
+      "everyday": true,
+      "start": "greet",
+      "nodes": {
+        "morning-greeting": {
+          "lines": [
+            {
+              "text": "Good morning! Let’s get started on merging those spell pages."
+            },
+            {
+              "text": "The early light is perfect for focused work."
+            },
+            {
+              "text": "Do you have any specific pages you’d like to combine today?"
+            },
+            {
+              "text": "We can start the day by crafting some powerful new spells together."
+            }
+          ]
+        },
+        "midday-greeting": {
+          "lines": [
+            {
+              "text": "Midday is a great time to merge spell pages for stronger magic."
+            },
+            {
+              "text": "The sun’s peak energy is ideal for powerful enchantments."
+            },
+            {
+              "text": "Have you thought about which pages you’d like to merge for the most effect?"
+            },
+            {
+              "text": "Let’s make the most of this time to create something truly extraordinary."
+            }
+          ]
+        },
+        "afternoon-greeting": {
+          "lines": [
+            {
+              "text": "The day is winding down, but there’s still time to enhance your spell pages."
+            },
+            {
+              "text": "Evening brings a calm focus, perfect for refining our work."
+            },
+            {
+              "text": "Is there a particular spell or effect you’re aiming to achieve with these pages?"
+            },
+            {
+              "text": "Let’s ensure your spell pages are as powerful as they can be before the day ends."
+            }
+          ]
+        },
+        "evening-greeting": {
+          "lines": [
+            {
+              "text": "The moonlight is great for precise spell merging."
+            },
+            {
+              "text": "Nighttime’s quiet allows for uninterrupted concentration."
+            },
+            {
+              "text": "Do you need any help perfecting a spell page under the moon’s influence?"
+            },
+            {
+              "text": "Let’s use the tranquility of the night to perfect your magical pages."
+            }
+          ]
+        },
+        "anytime-greeting1": {
+          "lines": [
+            {
+              "text": "Each spell page holds potential for something amazing."
+            },
+            {
+              "text": "Merging pages is an art form, combining elements to unlock new powers."
+            },
+            {
+              "text": "What combinations are you considering today? I’m here to assist with any intricate details."
+            },
+            {
+              "text": "Let’s unlock the full potential of your spell pages together."
+            }
+          ]
+        },
+        "anytime-greeting2": {
+          "lines": [
+            {
+              "text": "Merging spell pages requires both patience and precision."
+            },
+            {
+              "text": "I’ll help ensure that every combination enhances the magic effectively."
+            },
+            {
+              "text": "If you have any questions about the process, feel free to ask."
+            },
+            {
+              "text": "Together, we’ll craft pages that will make a real difference in your spells."
+            }
+          ]
+        },
+        "anytime-greeting3": {
+          "lines": [
+            {
+              "text": "The right combination can create truly powerful spells."
+            },
+            {
+              "text": "Let’s explore the various effects we can achieve by merging these pages."
+            },
+            {
+              "text": "Do you have a particular effect in mind, or should we experiment with some new ideas?"
+            },
+            {
+              "text": "Our work today could result in some exceptional spell pages."
+            }
+          ]
+        },
+        "anytime-greeting4": {
+          "lines": [
+            {
+              "text": "Perfecting spell pages is a collaborative effort."
+            },
+            {
+              "text": "I’m here to guide you through every step of merging and crafting."
+            },
+            {
+              "text": "What kind of spells are you hoping to create today? I’m ready to assist with all your needs."
+            },
+            {
+              "text": "Let’s make sure every page is as effective and magical as possible."
+            }
+          ]
+        },
+        "anytime-greeting5": {
+          "lines": [
+            {
+              "text": "Merging pages is like weaving magic into a tapestry."
+            },
+            {
+              "text": "Each combination can reveal new and exciting spell effects."
+            },
+            {
+              "text": "Do you have a vision for what you want to achieve with these pages?"
+            },
+            {
+              "text": "Together, we’ll craft something that’s both powerful and beautifully intricate."
+            }
+          ]
+        },
+        "greet": {
+          "description": "Arcanus NPCGenericDialogSequence: one entry at random among those that are anytime or in their hour window.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "when": {
+                  "hour": {
+                    "from": 4,
+                    "to": 24
+                  }
+                },
+                "next": "morning-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 12,
+                    "to": 24
+                  }
+                },
+                "next": "midday-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 18,
+                    "to": 24
+                  }
+                },
+                "next": "afternoon-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 22,
+                    "to": 24
+                  }
+                },
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ],
+            "otherwise": "any"
+          }
+        },
+        "any": {
+          "description": "No entry covers this hour: say any of them rather than nothing.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "next": "morning-greeting"
+              },
+              {
+                "next": "midday-greeting"
+              },
+              {
+                "next": "afternoon-greeting"
+              },
+              {
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "zone1penny": {
+      "description": "Penny's everyday dialog (asset PennyDialog.asset).",
+      "speaker": "zone1penny",
+      "everyday": true,
+      "start": "greet",
+      "nodes": {
+        "morning-greeting": {
+          "lines": [
+            {
+              "text": "Good morning! The early hours are perfect for crafting fine consumables."
+            },
+            {
+              "text": "I’ve got some fresh stock in today, perfect for starting your adventures."
+            },
+            {
+              "text": "Is there anything specific you’re looking for to start your day off right?"
+            },
+            {
+              "text": "Let’s make sure you’re equipped for whatever the day brings."
+            }
+          ]
+        },
+        "midday-greeting": {
+          "lines": [
+            {
+              "text": "Ah, the midday rush! Perfect time for some new and exciting items."
+            },
+            {
+              "text": "The sun’s at its peak, and so is my inventory. Looking for anything in particular?"
+            },
+            {
+              "text": "Midday is a great time to restock and find those essential items for your journey."
+            },
+            {
+              "text": "Don’t forget to check out my special offers—perfect for your afternoon quests."
+            }
+          ]
+        },
+        "afternoon-greeting": {
+          "lines": [
+            {
+              "text": "Evening already? Time to check out the latest deals before the day ends."
+            },
+            {
+              "text": "The night is upon us, and I’ve got some late specials just for you."
+            },
+            {
+              "text": "Looking for something to help you wind down or prepare for the night’s adventures?"
+            },
+            {
+              "text": "Let’s find that perfect item to complete your day."
+            }
+          ]
+        },
+        "evening-greeting": {
+          "lines": [
+            {
+              "text": "Late night shopping? I’ve got some rare items for the night owls."
+            },
+            {
+              "text": "The moonlight shines on some of my finest stock. Anything special you need for your late-night quests?"
+            },
+            {
+              "text": "Night is the best time for finding unique and rare consumables."
+            },
+            {
+              "text": "Let’s make sure you’re well-prepared for whatever the night holds."
+            }
+          ]
+        },
+        "anytime-greeting1": {
+          "lines": [
+            {
+              "text": "Welcome! Feel free to browse through my collection of consumables."
+            },
+            {
+              "text": "I’ve got a wide range of items to suit any adventure you’re planning."
+            },
+            {
+              "text": "Whether it’s potions, elixirs, or other consumables, I’ve got you covered."
+            },
+            {
+              "text": "Let me know if you need any recommendations or have any special requests."
+            }
+          ]
+        },
+        "anytime-greeting2": {
+          "lines": [
+            {
+              "text": "Looking for a good deal? I always have some bargains available."
+            },
+            {
+              "text": "There’s always something on sale that might be just what you need."
+            },
+            {
+              "text": "Check out my specials for some great savings on essential items for your journey."
+            },
+            {
+              "text": "I’m here to make sure you get the best value for your hard-earned gold."
+            }
+          ]
+        },
+        "anytime-greeting3": {
+          "lines": [
+            {
+              "text": "I’m always restocking with the latest and greatest items for you."
+            },
+            {
+              "text": "From rare potions to essential supplies, there’s always something new to discover."
+            },
+            {
+              "text": "Is there something specific you’re looking for today? I’m happy to help you find it."
+            },
+            {
+              "text": "Let’s ensure you’re fully equipped for your adventures ahead."
+            }
+          ]
+        },
+        "anytime-greeting4": {
+          "lines": [
+            {
+              "text": "Need advice on what to take? I’m here to help with that too."
+            },
+            {
+              "text": "I can suggest some of the best items based on your current needs and quests."
+            },
+            {
+              "text": "Let me know what you’re planning, and I can offer some tailored recommendations."
+            },
+            {
+              "text": "It’s important to have the right gear, and I’m here to make sure you do."
+            }
+          ]
+        },
+        "anytime-greeting5": {
+          "lines": [
+            {
+              "text": "I’ve got a wide selection of consumables for every type of adventurer."
+            },
+            {
+              "text": "Whether you’re looking for health potions, buffs, or anything in between, I’ve got it all."
+            },
+            {
+              "text": "Feel free to ask if you need any help finding something specific."
+            },
+            {
+              "text": "Your next adventure is just around the corner, and I’m here to ensure you’re ready."
+            }
+          ]
+        },
+        "greet": {
+          "description": "Arcanus NPCGenericDialogSequence: one entry at random among those that are anytime or in their hour window.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "when": {
+                  "hour": {
+                    "from": 4,
+                    "to": 24
+                  }
+                },
+                "next": "morning-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 12,
+                    "to": 24
+                  }
+                },
+                "next": "midday-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 18,
+                    "to": 24
+                  }
+                },
+                "next": "afternoon-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 22,
+                    "to": 24
+                  }
+                },
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ],
+            "otherwise": "any"
+          }
+        },
+        "any": {
+          "description": "No entry covers this hour: say any of them rather than nothing.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "next": "morning-greeting"
+              },
+              {
+                "next": "midday-greeting"
+              },
+              {
+                "next": "afternoon-greeting"
+              },
+              {
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "zone1pierre": {
+      "description": "Pierre's everyday dialog (asset PierreDialog.asset).",
+      "speaker": "zone1pierre",
+      "everyday": true,
+      "start": "greet",
+      "nodes": {
+        "morning-greeting": {
+          "lines": [
+            {
+              "text": "Good morning! Ready to tackle today’s building projects?"
+            },
+            {
+              "text": "I’m here to assist with any construction or repair needs you might have."
+            },
+            {
+              "text": "Is there a specific project you’d like to start or complete today?"
+            },
+            {
+              "text": "Let’s make sure everything is set for a productive day of building and crafting."
+            }
+          ]
+        },
+        "midday-greeting": {
+          "lines": [
+            {
+              "text": "Midday is a great time to focus on ongoing construction projects."
+            },
+            {
+              "text": "The sun’s energy can inspire and invigorate our work."
+            },
+            {
+              "text": "Do you have any particular construction goals or needs for the afternoon?"
+            },
+            {
+              "text": "Let’s keep up the momentum and make the most of today’s building opportunities."
+            }
+          ]
+        },
+        "afternoon-greeting": {
+          "lines": [
+            {
+              "text": "Evening is a good time to review and plan for tomorrow’s building tasks."
+            },
+            {
+              "text": "The day’s end is a great moment to assess progress and prepare for what’s next."
+            },
+            {
+              "text": "Is there anything you’d like to wrap up or plan for tomorrow?"
+            },
+            {
+              "text": "Let’s ensure everything is in order and ready for another productive day ahead."
+            }
+          ]
+        },
+        "evening-greeting": {
+          "lines": [
+            {
+              "text": "Late night can be a quiet time to plan out future construction projects."
+            },
+            {
+              "text": "The tranquility of the night can provide a perfect backdrop for thoughtful planning."
+            },
+            {
+              "text": "Do you have any late-night ideas or projects you’d like to brainstorm?"
+            },
+            {
+              "text": "Let’s use this peaceful time to strategize and prepare for the upcoming building tasks."
+            }
+          ]
+        },
+        "anytime-greeting1": {
+          "lines": [
+            {
+              "text": "Welcome! I’m here to assist with any building or repair needs."
+            },
+            {
+              "text": "Whether you’re starting a new project or need some repairs, just let me know."
+            },
+            {
+              "text": "We can tackle any construction challenges you have."
+            },
+            {
+              "text": "I’m dedicated to helping you achieve your building goals efficiently and effectively."
+            }
+          ]
+        },
+        "anytime-greeting2": {
+          "lines": [
+            {
+              "text": "Building and crafting are always a priority."
+            },
+            {
+              "text": "If you have any special projects or repairs in mind, I’m here to help."
+            },
+            {
+              "text": "Let me know if you need advice on materials or techniques for your current tasks."
+            },
+            {
+              "text": "Together, we can achieve your construction goals with precision and care."
+            }
+          ]
+        },
+        "anytime-greeting3": {
+          "lines": [
+            {
+              "text": "Each project is a chance to create something amazing."
+            },
+            {
+              "text": "I’m here to ensure that every building task meets your expectations and requirements."
+            },
+            {
+              "text": "If you have any specific visions or needs for your projects, feel free to share."
+            },
+            {
+              "text": "Let’s make sure every construction project is a success and meets your high standards."
+            }
+          ]
+        },
+        "anytime-greeting4": {
+          "lines": [
+            {
+              "text": "Building is a collaborative effort, and I’m here to support you."
+            },
+            {
+              "text": "I’ll assist you with any construction needs and ensure everything is done to your satisfaction."
+            },
+            {
+              "text": "Do you have any feedback or suggestions on how we can improve our work?"
+            },
+            {
+              "text": "Let’s work together to create something truly remarkable and lasting."
+            }
+          ]
+        },
+        "anytime-greeting5": {
+          "lines": [
+            {
+              "text": "Every project is important, and I’m committed to helping you with yours."
+            },
+            {
+              "text": "If there’s anything you need or any way I can assist, don’t hesitate to ask."
+            },
+            {
+              "text": "I’m here to make sure your building and repair needs are met with the highest quality."
+            },
+            {
+              "text": "Let’s make sure every detail is perfect and your projects are completed to your satisfaction."
+            }
+          ]
+        },
+        "greet": {
+          "description": "Arcanus NPCGenericDialogSequence: one entry at random among those that are anytime or in their hour window.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "when": {
+                  "hour": {
+                    "from": 4,
+                    "to": 24
+                  }
+                },
+                "next": "morning-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 12,
+                    "to": 24
+                  }
+                },
+                "next": "midday-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 18,
+                    "to": 24
+                  }
+                },
+                "next": "afternoon-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 22,
+                    "to": 24
+                  }
+                },
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ],
+            "otherwise": "any"
+          }
+        },
+        "any": {
+          "description": "No entry covers this hour: say any of them rather than nothing.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "next": "morning-greeting"
+              },
+              {
+                "next": "midday-greeting"
+              },
+              {
+                "next": "afternoon-greeting"
+              },
+              {
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "challenge-rune-quill": {
+      "description": "Quill's challenge dialog (asset QuillChallengeDialog.asset): scripted, started by the challenge at the node named after the quest objective.",
+      "speaker": "zone1quill",
+      "start": "start",
+      "nodes": {
+        "searching": {
+          "description": "Entry id '???' in the asset.",
+          "lines": [
+            {
+              "text": "I know I dropped them somewhere here..."
+            }
+          ]
+        },
+        "start": {
+          "lines": [
+            {
+              "text": "Is someone there? I am Quill. Did you get stuck here as well?"
+            },
+            {
+              "text": "I can’t find my glasses, I can’t see a thing without them and it’s too dark here."
+            },
+            {
+              "text": "I crawled all over the floor, but its like looking for a needle in a haystack! Would be so kind as to lend a hand?"
+            }
+          ]
+        },
+        "quill-reached-glasses": {
+          "lines": [
+            {
+              "text": "Thank you I can finally see! This is wonderful"
+            },
+            {
+              "text": "You should see a locked chest, this is my personal stash of spells"
+            },
+            {
+              "text": "It is locked with a passcode, I always forget, thankfully I wrote it down here"
+            },
+            {
+              "text": "Now that you have the code, you can open it see what's inside, maybe it can help us to get out of here"
+            }
+          ]
+        },
+        "electrical-panel-powered-on": {
+          "lines": [
+            {
+              "text": "Great! Let's get out of here! I want to smell my house again!"
+            },
+            {
+              "text": "Oh I miss it so much!"
+            }
+          ]
+        }
+      }
+    },
+    "zone1quill": {
+      "description": "Quill's everyday dialog (asset QuillDialog.asset).",
+      "speaker": "zone1quill",
+      "everyday": true,
+      "start": "greet",
+      "nodes": {
+        "morning-greeting": {
+          "lines": [
+            {
+              "text": "Rise and shine! Let's see what magical combinations we can create today."
+            },
+            {
+              "text": "The morning light is perfect for intricate work, bringing out the finest details in each spell."
+            },
+            {
+              "text": "Do you have any specific spells in mind? Something to enhance your adventures perhaps?"
+            },
+            {
+              "text": "Let’s start our day with a touch of magic. Together, we can create something truly remarkable that will aid you in your journey."
+            }
+          ]
+        },
+        "midday-greeting": {
+          "lines": [
+            {
+              "text": "Let's harness the midday magic and create something extraordinary."
+            },
+            {
+              "text": "The energy of the sun fuels our creativity, making the possibilities endless."
+            },
+            {
+              "text": "What kind of enchantments are you looking for? Perhaps a spell to boost your strength or agility?"
+            },
+            {
+              "text": "Midday is ideal for powerful and precise spell crafting. Let's channel this vibrant energy into something extraordinary that will make a real difference."
+            }
+          ]
+        },
+        "afternoon-greeting": {
+          "lines": [
+            {
+              "text": "The day's end is near, but there's always time for one more spell page."
+            },
+            {
+              "text": "Evening spells carry a unique charm, a blend of the day’s energy and the night’s tranquility."
+            },
+            {
+              "text": "Shall we craft something special before the day ends? Perhaps a spell to guide you through the night?"
+            },
+            {
+              "text": "A perfect spell to conclude a productive day, ensuring you’re well-prepared for what lies ahead."
+            }
+          ]
+        },
+        "evening-greeting": {
+          "lines": [
+            {
+              "text": "The moonlight adds a special charm to spell crafting. Let's create something magical."
+            },
+            {
+              "text": "Nighttime magic has a serene beauty, capturing the essence of the quiet hours."
+            },
+            {
+              "text": "Do you have any nocturnal spells in mind? Something that harnesses the power of the night?"
+            },
+            {
+              "text": "Let's weave the tranquility of the night into our spells, creating something that shines even in the darkest times."
+            }
+          ]
+        },
+        "anytime-greeting1": {
+          "lines": [
+            {
+              "text": "Every spell page tells a story. What story shall we write today?"
+            },
+            {
+              "text": "Each one is a chapter in our magical journey, filled with adventure and mystery."
+            },
+            {
+              "text": "Do you have a particular tale you wish to tell? A spell that encapsulates your recent endeavors?"
+            },
+            {
+              "text": "Let’s make your adventures unforgettable through these spells, each one a testament to your courage and skill."
+            }
+          ]
+        },
+        "anytime-greeting2": {
+          "lines": [
+            {
+              "text": "Crafting spells is both an art and a science. I love finding the perfect balance."
+            },
+            {
+              "text": "Precision and creativity go hand in hand, ensuring every spell is both powerful and beautiful."
+            },
+            {
+              "text": "What spell are you envisioning? Something to protect you, or perhaps to unleash your inner strength?"
+            },
+            {
+              "text": "Together, we'll achieve that perfect harmony, creating spells that are as effective as they are enchanting."
+            }
+          ]
+        },
+        "anytime-greeting3": {
+          "lines": [
+            {
+              "text": "Ah, the possibilities are endless! What kind of magic are you looking for?"
+            },
+            {
+              "text": "Your imagination is the only limit, and the potential for new spells is boundless."
+            },
+            {
+              "text": "Is there a specific spell or enchantment you need? One that will give you the edge in your next challenge?"
+            },
+            {
+              "text": "Let's explore the endless potential of magic, crafting something that will truly make a difference in your adventures."
+            }
+          ]
+        },
+        "anytime-greeting4": {
+          "lines": [
+            {
+              "text": "Each page is a piece of my heart and soul. I hope it serves you well."
+            },
+            {
+              "text": "I pour my passion into every spell I craft, ensuring it’s imbued with the utmost care and power."
+            },
+            {
+              "text": "May it aid you in your quests and battles, providing the support and strength you need."
+            },
+            {
+              "text": "Carry this spell with pride and use it wisely. It’s a part of our shared journey and a testament to our collaboration."
+            }
+          ]
+        },
+        "anytime-greeting5": {
+          "lines": [
+            {
+              "text": "Creating spells is like painting with magic. Let's make a masterpiece."
+            },
+            {
+              "text": "Every stroke adds power and beauty, turning simple incantations into works of art."
+            },
+            {
+              "text": "What masterpiece do you wish to create today? Something that reflects your inner strength and creativity?"
+            },
+            {
+              "text": "Let’s craft a spell that stands out as a true work of art, something that will be remembered and cherished."
+            }
+          ]
+        },
+        "greet": {
+          "description": "Arcanus NPCGenericDialogSequence: one entry at random among those that are anytime or in their hour window.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "when": {
+                  "hour": {
+                    "from": 4,
+                    "to": 24
+                  }
+                },
+                "next": "morning-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 12,
+                    "to": 24
+                  }
+                },
+                "next": "midday-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 18,
+                    "to": 24
+                  }
+                },
+                "next": "afternoon-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 22,
+                    "to": 24
+                  }
+                },
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ],
+            "otherwise": "any"
+          }
+        },
+        "any": {
+          "description": "No entry covers this hour: say any of them rather than nothing.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "next": "morning-greeting"
+              },
+              {
+                "next": "midday-greeting"
+              },
+              {
+                "next": "afternoon-greeting"
+              },
+              {
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "zone1shelby": {
+      "description": "Shelby's everyday dialog (asset ShelbyDialog.asset).",
+      "speaker": "zone1shelby",
+      "everyday": true,
+      "start": "greet",
+      "nodes": {
+        "morning-greeting": {
+          "lines": [
+            {
+              "text": "Good morning! The warehouse is ready for a new day of organizing."
+            },
+            {
+              "text": "I’ve got everything in place for you to browse."
+            },
+            {
+              "text": "Is there anything specific you need help finding or organizing today?"
+            },
+            {
+              "text": "Let’s get your supplies sorted so you’re ready for whatever comes next."
+            }
+          ]
+        },
+        "midday-greeting": {
+          "lines": [
+            {
+              "text": "The warehouse is fully stocked and organized for your midday needs."
+            },
+            {
+              "text": "It’s the perfect time to check out our supplies and see what you might need."
+            },
+            {
+              "text": "Do you have any particular items you’re searching for?"
+            },
+            {
+              "text": "Let me know if you need help locating anything or if you have any special requests."
+            }
+          ]
+        },
+        "afternoon-greeting": {
+          "lines": [
+            {
+              "text": "Evening is a good time to review and sort through the warehouse inventory."
+            },
+            {
+              "text": "The calm of the evening makes it easier to manage and organize our supplies."
+            },
+            {
+              "text": "Is there something you’d like to restock or check before the day ends?"
+            },
+            {
+              "text": "We can ensure everything is in order and ready for the next day’s needs."
+            }
+          ]
+        },
+        "evening-greeting": {
+          "lines": [
+            {
+              "text": "The warehouse is quiet now, a great time for any late-night organizing or restocking."
+            },
+            {
+              "text": "I can assist you with any late-night needs or special requests."
+            },
+            {
+              "text": "Are there any items you need to retrieve or organize before the night is over?"
+            },
+            {
+              "text": "Let’s use this quiet time to make sure everything is in perfect order for tomorrow."
+            }
+          ]
+        },
+        "anytime-greeting1": {
+          "lines": [
+            {
+              "text": "Welcome to the warehouse! Everything is organized and ready for you."
+            },
+            {
+              "text": "Feel free to browse through our inventory and let me know if you need any assistance."
+            },
+            {
+              "text": "We’ve got a wide range of items available to support your adventures."
+            },
+            {
+              "text": "I’m here to help you find exactly what you’re looking for."
+            }
+          ]
+        },
+        "anytime-greeting2": {
+          "lines": [
+            {
+              "text": "Need help with any specific items or organization today?"
+            },
+            {
+              "text": "I’m ready to assist you with finding and sorting through our inventory."
+            },
+            {
+              "text": "Just let me know what you need, and I’ll make sure you get it quickly and efficiently."
+            },
+            {
+              "text": "Your satisfaction is my priority, so don’t hesitate to ask for any help or advice."
+            }
+          ]
+        },
+        "anytime-greeting3": {
+          "lines": [
+            {
+              "text": "The warehouse is stocked with everything you might need for your journey."
+            },
+            {
+              "text": "Whether you’re looking for supplies or just browsing, I’m here to assist you."
+            },
+            {
+              "text": "Do you have any special requests or items you’re searching for?"
+            },
+            {
+              "text": "I’ll make sure you get the best from our inventory."
+            }
+          ]
+        },
+        "anytime-greeting4": {
+          "lines": [
+            {
+              "text": "Keeping the warehouse organized is crucial for efficient service."
+            },
+            {
+              "text": "I’m here to ensure that everything is in its place and ready for you."
+            },
+            {
+              "text": "If you have any suggestions for improvement or need specific items, just let me know."
+            },
+            {
+              "text": "Together, we’ll keep everything running smoothly and efficiently."
+            }
+          ]
+        },
+        "anytime-greeting5": {
+          "lines": [
+            {
+              "text": "Every item in the warehouse is carefully managed for your convenience."
+            },
+            {
+              "text": "If you need anything sorted or have special requests, don’t hesitate to ask."
+            },
+            {
+              "text": "Let’s make sure you find exactly what you need without any hassle."
+            },
+            {
+              "text": "I’m here to ensure your experience is as smooth and efficient as possible."
+            }
+          ]
+        },
+        "greet": {
+          "description": "Arcanus NPCGenericDialogSequence: one entry at random among those that are anytime or in their hour window.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "when": {
+                  "hour": {
+                    "from": 4,
+                    "to": 24
+                  }
+                },
+                "next": "morning-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 12,
+                    "to": 24
+                  }
+                },
+                "next": "midday-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 18,
+                    "to": 24
+                  }
+                },
+                "next": "afternoon-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 22,
+                    "to": 24
+                  }
+                },
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ],
+            "otherwise": "any"
+          }
+        },
+        "any": {
+          "description": "No entry covers this hour: say any of them rather than nothing.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "next": "morning-greeting"
+              },
+              {
+                "next": "midday-greeting"
+              },
+              {
+                "next": "afternoon-greeting"
+              },
+              {
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "zone1willow": {
+      "description": "Willow's everyday dialog (asset WillowDialog.asset).",
+      "speaker": "zone1willow",
+      "everyday": true,
+      "start": "greet",
+      "nodes": {
+        "morning-greeting": {
+          "lines": [
+            {
+              "text": "Good morning! Let’s start the day with some spell page rerolls."
+            },
+            {
+              "text": "The early hours are ideal for refining and adjusting spell pages."
+            },
+            {
+              "text": "Do you have specific pages you want to reroll today?"
+            },
+            {
+              "text": "Let’s make sure your spells are perfectly aligned for the adventures ahead."
+            }
+          ]
+        },
+        "midday-greeting": {
+          "lines": [
+            {
+              "text": "Midday is a great time for refreshing your spell pages with new rerolls."
+            },
+            {
+              "text": "The sun’s energy can enhance the effectiveness of our adjustments."
+            },
+            {
+              "text": "What spells are you looking to refine or reroll?"
+            },
+            {
+              "text": "We can optimize your pages to ensure they’re ready for any challenge."
+            }
+          ]
+        },
+        "afternoon-greeting": {
+          "lines": [
+            {
+              "text": "Evening’s calm is perfect for fine-tuning and rerolling spell pages."
+            },
+            {
+              "text": "Let’s take advantage of this quiet time to perfect your spells."
+            },
+            {
+              "text": "Do you need any help deciding which pages to reroll for the best results?"
+            },
+            {
+              "text": "We can use this time to ensure your spells are as powerful and effective as possible."
+            }
+          ]
+        },
+        "evening-greeting": {
+          "lines": [
+            {
+              "text": "The moonlight provides a serene backdrop for rerolling spell pages."
+            },
+            {
+              "text": "Nighttime’s tranquility is perfect for focusing on detailed spell adjustments."
+            },
+            {
+              "text": "Are there any specific pages you’re looking to perfect tonight?"
+            },
+            {
+              "text": "Let’s make the most of this peaceful time to refine your magic to its best potential."
+            }
+          ]
+        },
+        "anytime-greeting1": {
+          "lines": [
+            {
+              "text": "Rerolling spell pages can reveal new and exciting possibilities."
+            },
+            {
+              "text": "Each reroll might uncover a hidden potential or a more powerful effect."
+            },
+            {
+              "text": "What kind of changes are you hoping for with your spell pages?"
+            },
+            {
+              "text": "I’m here to help you achieve the perfect result for your spells."
+            }
+          ]
+        },
+        "anytime-greeting2": {
+          "lines": [
+            {
+              "text": "Adjusting spell pages is all about finding the right balance."
+            },
+            {
+              "text": "I’ll assist you in fine-tuning the details to ensure the most effective spells."
+            },
+            {
+              "text": "Let me know if you have a specific outcome in mind for your spell pages."
+            },
+            {
+              "text": "Together, we can perfect your spells and bring out their best qualities."
+            }
+          ]
+        },
+        "anytime-greeting3": {
+          "lines": [
+            {
+              "text": "Rerolling can transform a mediocre spell into something extraordinary."
+            },
+            {
+              "text": "Each adjustment has the potential to make a significant difference in your spells’ performance."
+            },
+            {
+              "text": "Is there a particular effect you’re aiming to enhance with these rerolls?"
+            },
+            {
+              "text": "Let’s explore the possibilities and create something truly remarkable."
+            }
+          ]
+        },
+        "anytime-greeting4": {
+          "lines": [
+            {
+              "text": "Fine-tuning spell pages is a crucial part of mastering magic."
+            },
+            {
+              "text": "I’m here to help you navigate through the options and find the best results."
+            },
+            {
+              "text": "Do you have any preferences for how you’d like your spells to be adjusted?"
+            },
+            {
+              "text": "Let’s ensure your spell pages are perfectly suited to your needs and goals."
+            }
+          ]
+        },
+        "anytime-greeting5": {
+          "lines": [
+            {
+              "text": "Each reroll can bring your spell pages closer to perfection."
+            },
+            {
+              "text": "The process involves a blend of intuition and precision to achieve the best results."
+            },
+            {
+              "text": "Let’s work together to refine your spells and unlock their full potential."
+            },
+            {
+              "text": "We’ll make sure every spell page is as powerful and effective as possible."
+            }
+          ]
+        },
+        "greet": {
+          "description": "Arcanus NPCGenericDialogSequence: one entry at random among those that are anytime or in their hour window.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "when": {
+                  "hour": {
+                    "from": 4,
+                    "to": 24
+                  }
+                },
+                "next": "morning-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 12,
+                    "to": 24
+                  }
+                },
+                "next": "midday-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 18,
+                    "to": 24
+                  }
+                },
+                "next": "afternoon-greeting"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 22,
+                    "to": 24
+                  }
+                },
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ],
+            "otherwise": "any"
+          }
+        },
+        "any": {
+          "description": "No entry covers this hour: say any of them rather than nothing.",
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "next": "morning-greeting"
+              },
+              {
+                "next": "midday-greeting"
+              },
+              {
+                "next": "afternoon-greeting"
+              },
+              {
+                "next": "evening-greeting"
+              },
+              {
+                "next": "anytime-greeting1"
+              },
+              {
+                "next": "anytime-greeting2"
+              },
+              {
+                "next": "anytime-greeting3"
+              },
+              {
+                "next": "anytime-greeting4"
+              },
+              {
+                "next": "anytime-greeting5"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "brooke-cinematic-village-1": {
+      "description": "Cinematic dialog started by a Timeline marker (asset ScriptableObjects/Dialogs/PaigeDialog.asset, entry BrookeCinematicVillage1). Each line names its speaker and emotion. The asset text is a placeholder and is not reproduced.",
+      "start": "brooke-cinematic-village-1",
+      "nodes": {
+        "brooke-cinematic-village-1": {
+          "lines": [
+            {
+              "speaker": "zone1brooke",
+              "emotion": "surprised",
+              "text": "(Placeholder cinematic line.)"
+            },
+            {
+              "speaker": "zone1brooke",
+              "emotion": "angry",
+              "text": "(Placeholder cinematic line.)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
