@@ -1,0 +1,355 @@
+{{> header}}
+using System;
+using System.Collections.Generic;
+
+namespace {{namespace}}
+{
+    /// <summary>Where a conversation is.</summary>
+    public enum DialogStepKind
+    {
+        /// <summary>No dialog has been started.</summary>
+        None,
+        /// <summary><see cref="DialogRunner.Line"/> is being said; call <see cref="DialogRunner.Continue"/>.</summary>
+        Line,
+        /// <summary><see cref="DialogRunner.Choices"/> are offered; call <see cref="DialogRunner.Choose"/>.</summary>
+        Choices,
+        /// <summary>The dialog is over; see <see cref="DialogRunner.EndReason"/>.</summary>
+        Ended,
+    }
+
+    /// <summary>Why a dialog ended.</summary>
+    public enum DialogEndReason
+    {
+        None,
+        /// <summary>It reached a node or choice with no exit.</summary>
+        Finished,
+        /// <summary>The host called <see cref="DialogRunner.Stop"/>.</summary>
+        Stopped,
+        /// <summary>It moved between nodes more times than the dialog has nodes without waiting for the player.</summary>
+        LoopGuard,
+    }
+
+    /// <summary>
+    /// Runs one conversation at a time, following the OpenDialogSpec 0.1-draft execution model.
+    /// Reads the game through <see cref="IDialogWorld"/>, changes it only through
+    /// <see cref="IDialogEffects"/>, and holds no saved state (OpenDialogSpec ADR-0007).
+    /// State advances only when the host calls in; stepping allocates nothing. Not thread-safe.
+    /// </summary>
+    public sealed class DialogRunner
+    {
+        private readonly IDialogWorld _world;
+        private readonly IDialogEffects _effects;
+        private readonly List<ChoiceData> _choices = new List<ChoiceData>();
+        private readonly List<BranchCaseData> _cases = new List<BranchCaseData>();
+        private int _lineIndex = -1;
+        private int _automaticSteps;
+
+        public DialogRunner(IDialogWorld world, IDialogEffects effects)
+        {
+            _world = world ?? throw new ArgumentNullException(nameof(world));
+            _effects = effects ?? throw new ArgumentNullException(nameof(effects));
+        }
+
+        /// <summary>Raised after every change of <see cref="Step"/>, <see cref="Line"/> or <see cref="Choices"/>. A handler may call back into the runner.</summary>
+        public event Action<DialogRunner> Changed;
+
+        public DialogStepKind Step { get; private set; }
+
+        public DialogEndReason EndReason { get; private set; }
+
+        /// <summary>The dialog in progress (or that just ended), or null.</summary>
+        public DialogData Dialog { get; private set; }
+
+        /// <summary>The node in progress, or null.</summary>
+        public NodeData Node { get; private set; }
+
+        /// <summary>The line being said when <see cref="Step"/> is <see cref="DialogStepKind.Line"/>, else null.</summary>
+        public LineData Line { get; private set; }
+
+        /// <summary>The speaker of <see cref="Line"/>, or null.</summary>
+        public SpeakerData Speaker => Line == null ? null : DialogCatalog.FindSpeaker(Line.Speaker);
+
+        /// <summary>The choices whose condition held, in document order, when <see cref="Step"/> is <see cref="DialogStepKind.Choices"/>.</summary>
+        public IReadOnlyList<ChoiceData> Choices => _choices;
+
+        /// <summary>True while a line or choices wait for the player.</summary>
+        public bool IsActive => Step == DialogStepKind.Line || Step == DialogStepKind.Choices;
+
+        /// <summary>
+        /// The dialog said when the player talks to <paramref name="speakerId"/>: among everyday dialogs
+        /// of that speaker whose condition holds, the highest priority, ties to the lowest id. Null when
+        /// none holds.
+        /// </summary>
+        public DialogData FindEveryday(string speakerId)
+        {
+            DialogData best = null;
+            var all = DialogCatalog.All;
+            for (var i = 0; i < all.Count; i++)
+            {
+                var dialog = all[i];
+                if (!dialog.Everyday || !string.Equals(dialog.Speaker, speakerId, StringComparison.Ordinal)) continue;
+                if (dialog.When != null && !Holds(dialog.When, _world)) continue;
+                // All is sorted by id, so a later dialog wins only with a strictly higher priority.
+                if (best == null || dialog.Priority > best.Priority) best = dialog;
+            }
+            return best;
+        }
+
+        /// <summary>Starts <paramref name="speakerId"/>'s everyday dialog. False (and nothing changes) when there is none.</summary>
+        public bool StartEveryday(string speakerId)
+        {
+            var dialog = FindEveryday(speakerId);
+            return dialog != null && Start(dialog.Id, dialog.Start);
+        }
+
+        /// <summary>Starts a dialog at its start node. False (and nothing changes) for an unknown id.</summary>
+        public bool Start(string dialogId)
+        {
+            var dialog = DialogCatalog.Find(dialogId);
+            return dialog != null && Start(dialogId, dialog.Start);
+        }
+
+        /// <summary>Starts a dialog at a named node — a scripted entry point. False (and nothing changes) for an unknown dialog or node.</summary>
+        public bool Start(string dialogId, string nodeId)
+        {
+            var dialog = DialogCatalog.Find(dialogId);
+            var node = dialog?.FindNode(nodeId);
+            if (node == null) return false;
+
+            Dialog = dialog;
+            EndReason = DialogEndReason.None;
+            _automaticSteps = 0;
+            Run(node);
+            return true;
+        }
+
+        /// <summary>Moves past the current line. False when no line is being said.</summary>
+        public bool Continue()
+        {
+            if (Step != DialogStepKind.Line) return false;
+            _automaticSteps = 0;
+            if (!NextLine()) Leave();
+            Changed?.Invoke(this);
+            return true;
+        }
+
+        /// <summary>Picks the choice at <paramref name="index"/> in <see cref="Choices"/>. False when choices are not offered or the index is out of range.</summary>
+        public bool Choose(int index)
+        {
+            if (Step != DialogStepKind.Choices || index < 0 || index >= _choices.Count) return false;
+            var choice = _choices[index];
+            _choices.Clear();
+            _automaticSteps = 0;
+            Apply(choice.Effects);
+            if (choice.Next == null) End(DialogEndReason.Finished);
+            else Goto(choice.Next);
+            Changed?.Invoke(this);
+            return true;
+        }
+
+        /// <summary>Ends the conversation now. Effects not yet applied are not applied.</summary>
+        public void Stop()
+        {
+            if (!IsActive) return;
+            End(DialogEndReason.Stopped);
+            Changed?.Invoke(this);
+        }
+
+        /// <summary>Evaluates a condition against the world. Null holds.</summary>
+        public static bool Holds(ConditionData condition, IDialogWorld world)
+        {
+            if (condition == null) return true;
+            switch (condition.Kind)
+            {
+                case ConditionKind.Hour:
+                    return InWindow(condition.From, condition.To, world.HourOfDay);
+                case ConditionKind.Flag:
+                    return world.IsFlagSet(condition.Flag, condition.Scope);
+                case ConditionKind.State:
+                    return world.IsInState(condition.Reference, condition.State);
+                case ConditionKind.Has:
+                    return world.CountOf(condition.Reference) >= condition.Count;
+                case ConditionKind.All:
+                    for (var i = 0; i < condition.Conditions.Count; i++)
+                    {
+                        if (!Holds(condition.Conditions[i], world)) return false;
+                    }
+                    return true;
+                case ConditionKind.Any:
+                    for (var i = 0; i < condition.Conditions.Count; i++)
+                    {
+                        if (Holds(condition.Conditions[i], world)) return true;
+                    }
+                    return false;
+                case ConditionKind.Not:
+                    return !Holds(condition.Conditions[0], world);
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>
+        /// <c>from &lt;= hour &lt; to</c>; wraps past midnight when <paramref name="to"/> is below
+        /// <paramref name="from"/>. An empty window (equal ends) never holds.
+        /// </summary>
+        public static bool InWindow(double from, double to, double hour)
+        {
+            if (from < to) return hour >= from && hour < to;
+            if (from > to) return hour >= from || hour < to;
+            return false;
+        }
+
+        private void Run(NodeData node)
+        {
+            Enter(node);
+            Changed?.Invoke(this);
+        }
+
+        // Enter → lines → leave is a loop, not recursion: a chain of nodes without lines would
+        // otherwise grow the call stack with the document.
+        private void Enter(NodeData node)
+        {
+            while (node != null)
+            {
+                Node = node;
+                Line = null;
+                _choices.Clear();
+                Apply(node.Effects);
+                _lineIndex = -1;
+                if (NextLine()) return;
+                node = Exit(node);
+            }
+        }
+
+        private void Leave()
+        {
+            var next = Exit(Node);
+            if (next != null) Enter(next);
+        }
+
+        private void Goto(string nodeId)
+        {
+            var node = Advance(nodeId);
+            if (node != null) Enter(node);
+        }
+
+        /// <summary>Takes the node's exit. Returns the node to enter next, or null when the conversation now waits or has ended.</summary>
+        private NodeData Exit(NodeData node)
+        {
+            switch (node.Exit)
+            {
+                case ExitKind.Next:
+                    return Advance(node.Next);
+                case ExitKind.Choices:
+                    for (var i = 0; i < node.Choices.Count; i++)
+                    {
+                        if (Holds(node.Choices[i].When, _world)) _choices.Add(node.Choices[i]);
+                    }
+                    if (_choices.Count > 0)
+                    {
+                        Line = null;
+                        Step = DialogStepKind.Choices;
+                        return null;
+                    }
+                    if (node.Next != null) return Advance(node.Next);
+                    End(DialogEndReason.Finished);
+                    return null;
+                case ExitKind.Branch:
+                    _cases.Clear();
+                    for (var i = 0; i < node.Cases.Count; i++)
+                    {
+                        if (Holds(node.Cases[i].When, _world)) _cases.Add(node.Cases[i]);
+                    }
+                    if (_cases.Count > 0)
+                    {
+                        var pick = 0;
+                        if (node.Select == BranchSelect.Random)
+                        {
+                            pick = _world.Random(_cases.Count);
+                            if (pick < 0 || pick >= _cases.Count) pick = 0;
+                        }
+                        var target = _cases[pick].Next;
+                        _cases.Clear();
+                        return Advance(target);
+                    }
+                    if (node.Next != null) return Advance(node.Next);
+                    End(DialogEndReason.Finished);
+                    return null;
+                default:
+                    End(DialogEndReason.Finished);
+                    return null;
+            }
+        }
+
+        /// <summary>Counts an automatic transition; ends the dialog past the guard.</summary>
+        private NodeData Advance(string nodeId)
+        {
+            _automaticSteps++;
+            if (_automaticSteps > Dialog.Nodes.Count)
+            {
+                End(DialogEndReason.LoopGuard);
+                return null;
+            }
+            var node = Dialog.FindNode(nodeId);
+            if (node == null) End(DialogEndReason.Finished);
+            return node;
+        }
+
+        /// <summary>Moves to the next line whose condition holds. False when the node has none left.</summary>
+        private bool NextLine()
+        {
+            var lines = Node.Lines;
+            for (var i = _lineIndex + 1; i < lines.Count; i++)
+            {
+                if (!Holds(lines[i].When, _world)) continue;
+                _lineIndex = i;
+                Line = lines[i];
+                Step = DialogStepKind.Line;
+                return true;
+            }
+            _lineIndex = lines.Count;
+            Line = null;
+            return false;
+        }
+
+        private void Apply(IReadOnlyList<EffectData> effects)
+        {
+            for (var i = 0; i < effects.Count; i++)
+            {
+                var effect = effects[i];
+                switch (effect.Kind)
+                {
+                    case EffectKind.Start:
+                        _effects.Start(effect.Reference);
+                        break;
+                    case EffectKind.Complete:
+                        _effects.Complete(effect.Reference);
+                        break;
+                    case EffectKind.Open:
+                        _effects.Open(effect.Reference);
+                        break;
+                    case EffectKind.SetFlag:
+                        _effects.SetFlag(effect.Flag, effect.Scope, effect.Value);
+                        break;
+                    case EffectKind.Give:
+                        _effects.Give(effect.Reference, effect.Count);
+                        break;
+                    case EffectKind.Take:
+                        _effects.Take(effect.Reference, effect.Count);
+                        break;
+                    case EffectKind.Signal:
+                        _effects.Signal(effect.SignalType, effect.ParamsJson);
+                        break;
+                }
+            }
+        }
+
+        private void End(DialogEndReason reason)
+        {
+            Step = DialogStepKind.Ended;
+            EndReason = reason;
+            Line = null;
+            _choices.Clear();
+        }
+    }
+}

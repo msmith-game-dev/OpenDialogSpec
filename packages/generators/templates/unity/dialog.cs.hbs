@@ -1,0 +1,109 @@
+{{> header}}
+namespace {{namespace}}
+{
+    /// <summary>
+{{#each dialog.summaryLines}}
+    ///{{{this}}}
+{{/each}}
+    /// </summary>
+    public static class {{dialog.className}}
+    {
+        /// <summary>The dialog id, as a typed constant: a renamed dialog is a compile error, not a silent miss.</summary>
+        public const string Id = {{{dialog.idLiteral}}};
+{{#each dialog.nodes}}
+
+        /// <summary>
+{{#each summaryLines}}
+        ///{{{this}}}
+{{/each}}
+        /// </summary>
+        public const string {{constName}} = {{{idLiteral}}};
+{{/each}}
+
+        /// <summary>This dialog as authored.</summary>
+        public static readonly DialogData Data = new DialogData(
+            Id,
+            {{{dialog.descriptionLiteral}}},
+            {{{dialog.speakerLiteral}}},
+            {{{dialog.everydayLiteral}}},
+            {{{dialog.priorityLiteral}}},
+            {{{dialog.whenLiteral}}},
+            {{dialog.startConst}},
+            new NodeData[]
+            {
+{{#each dialog.nodes}}
+                new NodeData(
+                    {{constName}},
+                    {{{descriptionLiteral}}},
+                    new EffectData[]
+                    {
+{{#each effects}}
+                        {{{this}}},
+{{/each}}
+                    },
+                    new LineData[]
+                    {
+{{#each lines}}
+                        new LineData(
+                            {{{keyLiteral}}},
+                            {{{idLiteral}}},
+                            {{{speakerLiteral}}},
+                            {{{textLiteral}}},
+                            {{{emotionLiteral}}},
+                            {{{whenLiteral}}},
+                            new DialogExtension[]
+                            {
+{{#each extensions}}
+                                {{> extension}}
+{{/each}}
+                            }),
+{{/each}}
+                    },
+                    ExitKind.{{exitKind}},
+                    {{{nextLiteral}}},
+                    new ChoiceData[]
+                    {
+{{#each choices}}
+                        new ChoiceData(
+                            {{{keyLiteral}}},
+                            {{{idLiteral}}},
+                            {{{textLiteral}}},
+                            {{{whenLiteral}}},
+                            new EffectData[]
+                            {
+{{#each effects}}
+                                {{{this}}},
+{{/each}}
+                            },
+                            {{{nextLiteral}}},
+                            new DialogExtension[]
+                            {
+{{#each extensions}}
+                                {{> extension}}
+{{/each}}
+                            }),
+{{/each}}
+                    },
+                    BranchSelect.{{select}},
+                    new BranchCaseData[]
+                    {
+{{#each cases}}
+                        new BranchCaseData({{{whenLiteral}}}, {{nextConst}}),
+{{/each}}
+                    },
+                    new DialogExtension[]
+                    {
+{{#each extensions}}
+                        {{> extension}}
+{{/each}}
+                    }),
+{{/each}}
+            },
+            new DialogExtension[]
+            {
+{{#each dialog.extensions}}
+                {{> extension}}
+{{/each}}
+            });
+    }
+}

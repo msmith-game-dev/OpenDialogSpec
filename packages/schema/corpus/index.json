@@ -179,6 +179,12 @@
       "note": "Counts are at least 1."
     },
     {
+      "file": "invalid/priority-out-of-range.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Integers are 32-bit signed, so every engine can hold them. A priority one past the largest is rejected."
+    },
+    {
       "file": "invalid/start-dangling.json",
       "expect": "invalid",
       "layer": "semantic",

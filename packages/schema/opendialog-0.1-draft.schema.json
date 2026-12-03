@@ -121,8 +121,10 @@
           "type": "boolean"
         },
         "priority": {
-          "description": "Among everyday dialogs of one speaker whose 'when' holds, the highest priority wins; ties go to the lowest id. Default 0.",
-          "type": "integer"
+          "description": "Among everyday dialogs of one speaker whose 'when' holds, the highest priority wins; ties go to the lowest id. Default 0. A 32-bit signed integer, so every engine can hold it.",
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
         },
         "when": { "$ref": "#/$defs/condition" },
         "start": { "$ref": "#/$defs/nodeId" },
@@ -268,7 +270,7 @@
           "required": ["ref"],
           "properties": {
             "ref": { "$ref": "#/$defs/reference" },
-            "count": { "description": "Default 1.", "type": "integer", "minimum": 1 }
+            "count": { "description": "Default 1. At most 2147483647, so every engine can hold it.", "type": "integer", "minimum": 1, "maximum": 2147483647 }
           },
           "additionalProperties": false
         },
@@ -324,7 +326,7 @@
       "required": ["ref"],
       "properties": {
         "ref": { "$ref": "#/$defs/reference" },
-        "count": { "description": "Default 1.", "type": "integer", "minimum": 1 }
+        "count": { "description": "Default 1. At most 2147483647, so every engine can hold it.", "type": "integer", "minimum": 1, "maximum": 2147483647 }
       },
       "additionalProperties": false
     }

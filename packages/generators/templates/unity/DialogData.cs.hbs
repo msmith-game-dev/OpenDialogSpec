@@ -1,0 +1,422 @@
+{{> header}}
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+
+namespace {{namespace}}
+{
+    /// <summary>A flag's scope (OpenDialogSpec <c>flag</c> / <c>setFlag</c>).</summary>
+    public enum DialogFlagScope
+    {
+        World,
+        Player,
+    }
+
+    /// <summary>Which condition a <see cref="ConditionData"/> is.</summary>
+    public enum ConditionKind
+    {
+        Hour,
+        Flag,
+        State,
+        Has,
+        All,
+        Any,
+        Not,
+    }
+
+    /// <summary>Which effect an <see cref="EffectData"/> is.</summary>
+    public enum EffectKind
+    {
+        Start,
+        Complete,
+        Open,
+        SetFlag,
+        Give,
+        Take,
+        Signal,
+    }
+
+    /// <summary>How a node is left after its last line.</summary>
+    public enum ExitKind
+    {
+        /// <summary>The dialog ends.</summary>
+        End,
+        /// <summary>Enter <see cref="NodeData.Next"/>.</summary>
+        Next,
+        /// <summary>Offer the choices whose condition holds; none holds: <see cref="NodeData.Next"/>, or end.</summary>
+        Choices,
+        /// <summary>Take a case whose condition holds; none holds: <see cref="NodeData.Next"/> (the branch's <c>otherwise</c>), or end.</summary>
+        Branch,
+    }
+
+    /// <summary>How a branch picks among the cases whose condition holds.</summary>
+    public enum BranchSelect
+    {
+        First,
+        Random,
+    }
+
+    /// <summary>
+    /// A reference to an entity, per OpenGameSpec ADR-0004: a kind and an id-path
+    /// (<c>quest-objective</c>, <c>tutorial-1/open-chest</c>). <see cref="Kind"/> is null for an
+    /// unqualified reference, whose <see cref="Id"/> is opaque host data.
+    /// </summary>
+    public readonly struct EntityRef : IEquatable<EntityRef>
+    {
+        public EntityRef(string kind, string id)
+        {
+            Kind = kind;
+            Id = id;
+        }
+
+        /// <summary>The kind (<c>quest</c>, <c>item</c>, <c>x-arcanus-service</c>), or null when unqualified.</summary>
+        public string Kind { get; }
+
+        /// <summary>The id-path, or the whole value when unqualified.</summary>
+        public string Id { get; }
+
+        /// <summary>True when the reference names a kind.</summary>
+        public bool IsQualified => Kind != null;
+
+        public bool Equals(EntityRef other) => string.Equals(Kind, other.Kind, StringComparison.Ordinal) && string.Equals(Id, other.Id, StringComparison.Ordinal);
+
+        public override bool Equals(object obj) => obj is EntityRef other && Equals(other);
+
+        public override int GetHashCode() => ((Kind == null ? 0 : StringComparer.Ordinal.GetHashCode(Kind)) * 397) ^ (Id == null ? 0 : StringComparer.Ordinal.GetHashCode(Id));
+
+        /// <summary>The reference as written in the document.</summary>
+        public override string ToString() => Kind == null ? Id : Kind + ":" + Id;
+    }
+
+    /// <summary>A vendor <c>x-</c> extension, carried as canonical JSON text and never interpreted.</summary>
+    public sealed class DialogExtension
+    {
+        public DialogExtension(string key, string json)
+        {
+            Key = key;
+            Json = json;
+        }
+
+        public string Key { get; }
+
+        /// <summary>The value as canonical JSON (keys sorted).</summary>
+        public string Json { get; }
+    }
+
+    /// <summary>A condition (OpenDialogSpec ADR-0003). Evaluated by <see cref="DialogRunner.Holds"/>.</summary>
+    public sealed class ConditionData
+    {
+        private ConditionData(ConditionKind kind, double from, double to, string flag, DialogFlagScope scope, EntityRef reference, string state, int count, ConditionData[] children)
+        {
+            Kind = kind;
+            From = from;
+            To = to;
+            Flag = flag;
+            Scope = scope;
+            Reference = reference;
+            State = state;
+            Count = count;
+            Conditions = new ReadOnlyCollection<ConditionData>(children ?? Array.Empty<ConditionData>());
+        }
+
+        public ConditionKind Kind { get; }
+
+        /// <summary><see cref="ConditionKind.Hour"/>: the window's start, inclusive.</summary>
+        public double From { get; }
+
+        /// <summary><see cref="ConditionKind.Hour"/>: the window's end, exclusive. Below <see cref="From"/>: the window wraps past midnight.</summary>
+        public double To { get; }
+
+        /// <summary><see cref="ConditionKind.Flag"/>: the flag id.</summary>
+        public string Flag { get; }
+
+        public DialogFlagScope Scope { get; }
+
+        /// <summary><see cref="ConditionKind.State"/> and <see cref="ConditionKind.Has"/>: the entity.</summary>
+        public EntityRef Reference { get; }
+
+        /// <summary><see cref="ConditionKind.State"/>: the state asked about.</summary>
+        public string State { get; }
+
+        /// <summary><see cref="ConditionKind.Has"/>: the least count that holds.</summary>
+        public int Count { get; }
+
+        /// <summary><see cref="ConditionKind.All"/>, <see cref="ConditionKind.Any"/>: the operands; <see cref="ConditionKind.Not"/>: one.</summary>
+        public IReadOnlyList<ConditionData> Conditions { get; }
+
+        public static ConditionData Hour(double from, double to) => new ConditionData(ConditionKind.Hour, from, to, null, DialogFlagScope.World, default, null, 0, null);
+
+        public static ConditionData FlagSet(string flag, DialogFlagScope scope) => new ConditionData(ConditionKind.Flag, 0d, 0d, flag, scope, default, null, 0, null);
+
+        public static ConditionData InState(EntityRef reference, string state) => new ConditionData(ConditionKind.State, 0d, 0d, null, DialogFlagScope.World, reference, state, 0, null);
+
+        public static ConditionData Has(EntityRef reference, int count) => new ConditionData(ConditionKind.Has, 0d, 0d, null, DialogFlagScope.World, reference, null, count, null);
+
+        public static ConditionData All(params ConditionData[] conditions) => new ConditionData(ConditionKind.All, 0d, 0d, null, DialogFlagScope.World, default, null, 0, conditions);
+
+        public static ConditionData Any(params ConditionData[] conditions) => new ConditionData(ConditionKind.Any, 0d, 0d, null, DialogFlagScope.World, default, null, 0, conditions);
+
+        public static ConditionData Not(ConditionData condition) => new ConditionData(ConditionKind.Not, 0d, 0d, null, DialogFlagScope.World, default, null, 0, new[] { condition });
+    }
+
+    /// <summary>An effect (OpenDialogSpec ADR-0003): a request the host's <see cref="IDialogEffects"/> handles.</summary>
+    public sealed class EffectData
+    {
+        private EffectData(EffectKind kind, EntityRef reference, string flag, DialogFlagScope scope, bool value, int count, string signalType, string paramsJson)
+        {
+            Kind = kind;
+            Reference = reference;
+            Flag = flag;
+            Scope = scope;
+            Value = value;
+            Count = count;
+            SignalType = signalType;
+            ParamsJson = paramsJson;
+        }
+
+        public EffectKind Kind { get; }
+
+        /// <summary>Start, Complete, Open, Give, Take: the entity.</summary>
+        public EntityRef Reference { get; }
+
+        /// <summary>SetFlag: the flag id.</summary>
+        public string Flag { get; }
+
+        public DialogFlagScope Scope { get; }
+
+        /// <summary>SetFlag: true sets the flag, false clears it.</summary>
+        public bool Value { get; }
+
+        /// <summary>Give, Take: how many.</summary>
+        public int Count { get; }
+
+        /// <summary>Signal: the host-defined type.</summary>
+        public string SignalType { get; }
+
+        /// <summary>Signal: the params object as canonical JSON (keys sorted); <c>{}</c> when absent.</summary>
+        public string ParamsJson { get; }
+
+        public static EffectData Start(EntityRef reference) => new EffectData(EffectKind.Start, reference, null, DialogFlagScope.World, false, 0, null, null);
+
+        public static EffectData Complete(EntityRef reference) => new EffectData(EffectKind.Complete, reference, null, DialogFlagScope.World, false, 0, null, null);
+
+        public static EffectData Open(EntityRef reference) => new EffectData(EffectKind.Open, reference, null, DialogFlagScope.World, false, 0, null, null);
+
+        public static EffectData SetFlag(string flag, DialogFlagScope scope, bool value) => new EffectData(EffectKind.SetFlag, default, flag, scope, value, 0, null, null);
+
+        public static EffectData Give(EntityRef reference, int count) => new EffectData(EffectKind.Give, reference, null, DialogFlagScope.World, false, count, null, null);
+
+        public static EffectData Take(EntityRef reference, int count) => new EffectData(EffectKind.Take, reference, null, DialogFlagScope.World, false, count, null, null);
+
+        public static EffectData Signal(string type, string paramsJson) => new EffectData(EffectKind.Signal, default, null, DialogFlagScope.World, false, 0, type, paramsJson);
+    }
+
+    /// <summary>A speaker of the cast.</summary>
+    public sealed class SpeakerData
+    {
+        public SpeakerData(string id, string name, string title, string description, EntityRef? character, DialogExtension[] extensions)
+        {
+            Id = id;
+            Name = name;
+            Title = title;
+            Description = description;
+            Character = character;
+            Extensions = new ReadOnlyCollection<DialogExtension>(extensions);
+        }
+
+        public string Id { get; }
+
+        public string Name { get; }
+
+        /// <summary>Title or role, or null.</summary>
+        public string Title { get; }
+
+        public string Description { get; }
+
+        /// <summary>The character this speaker voices, or null.</summary>
+        public EntityRef? Character { get; }
+
+        public IReadOnlyList<DialogExtension> Extensions { get; }
+    }
+
+    /// <summary>A line. <see cref="Key"/> is its stable localization key (OpenDialogSpec ADR-0005).</summary>
+    public sealed class LineData
+    {
+        public LineData(string key, string id, string speaker, string text, string emotion, ConditionData when, DialogExtension[] extensions)
+        {
+            Key = key;
+            Id = id;
+            Speaker = speaker;
+            Text = text;
+            Emotion = emotion;
+            When = when;
+            Extensions = new ReadOnlyCollection<DialogExtension>(extensions);
+        }
+
+        /// <summary>Localization key: <c>dialog/id</c>, or <c>dialog/node/index</c> when the line has no id.</summary>
+        public string Key { get; }
+
+        /// <summary>The authored id, or null.</summary>
+        public string Id { get; }
+
+        /// <summary>The speaker id: the line's own, else its dialog's.</summary>
+        public string Speaker { get; }
+
+        /// <summary>The text in the document's source language (<see cref="DialogCatalog.Language"/>).</summary>
+        public string Text { get; }
+
+        /// <summary>The emotion, or null for neutral.</summary>
+        public string Emotion { get; }
+
+        /// <summary>The condition, or null: always said.</summary>
+        public ConditionData When { get; }
+
+        public IReadOnlyList<DialogExtension> Extensions { get; }
+    }
+
+    /// <summary>A choice the player can pick.</summary>
+    public sealed class ChoiceData
+    {
+        public ChoiceData(string key, string id, string text, ConditionData when, EffectData[] effects, string next, DialogExtension[] extensions)
+        {
+            Key = key;
+            Id = id;
+            Text = text;
+            When = when;
+            Effects = new ReadOnlyCollection<EffectData>(effects);
+            Next = next;
+            Extensions = new ReadOnlyCollection<DialogExtension>(extensions);
+        }
+
+        /// <summary>Localization key: <c>dialog/id</c>, or <c>dialog/node/c&lt;index&gt;</c>.</summary>
+        public string Key { get; }
+
+        public string Id { get; }
+
+        public string Text { get; }
+
+        public ConditionData When { get; }
+
+        /// <summary>Applied in order when the choice is picked.</summary>
+        public IReadOnlyList<EffectData> Effects { get; }
+
+        /// <summary>The node it leads to, or null: picking it ends the dialog.</summary>
+        public string Next { get; }
+
+        public IReadOnlyList<DialogExtension> Extensions { get; }
+    }
+
+    /// <summary>One case of a branch.</summary>
+    public sealed class BranchCaseData
+    {
+        public BranchCaseData(ConditionData when, string next)
+        {
+            When = when;
+            Next = next;
+        }
+
+        /// <summary>The condition, or null: always holds.</summary>
+        public ConditionData When { get; }
+
+        public string Next { get; }
+    }
+
+    /// <summary>A node: effects on entry, lines in order, then one exit.</summary>
+    public sealed class NodeData
+    {
+        public NodeData(string id, string description, EffectData[] effects, LineData[] lines, ExitKind exit, string next, ChoiceData[] choices, BranchSelect select, BranchCaseData[] cases, DialogExtension[] extensions)
+        {
+            Id = id;
+            Description = description;
+            Effects = new ReadOnlyCollection<EffectData>(effects);
+            Lines = new ReadOnlyCollection<LineData>(lines);
+            Exit = exit;
+            Next = next;
+            Choices = new ReadOnlyCollection<ChoiceData>(choices);
+            Select = select;
+            Cases = new ReadOnlyCollection<BranchCaseData>(cases);
+            Extensions = new ReadOnlyCollection<DialogExtension>(extensions);
+        }
+
+        public string Id { get; }
+
+        public string Description { get; }
+
+        /// <summary>Applied in order when the node is entered.</summary>
+        public IReadOnlyList<EffectData> Effects { get; }
+
+        public IReadOnlyList<LineData> Lines { get; }
+
+        public ExitKind Exit { get; }
+
+        /// <summary><see cref="ExitKind.Next"/>: the next node. <see cref="ExitKind.Choices"/>: the fallback when no choice holds. <see cref="ExitKind.Branch"/>: <c>otherwise</c>. Null when absent.</summary>
+        public string Next { get; }
+
+        public IReadOnlyList<ChoiceData> Choices { get; }
+
+        public BranchSelect Select { get; }
+
+        public IReadOnlyList<BranchCaseData> Cases { get; }
+
+        public IReadOnlyList<DialogExtension> Extensions { get; }
+    }
+
+    /// <summary>A dialog as authored.</summary>
+    public sealed class DialogData
+    {
+        private readonly NodeData[] _nodes;
+
+        public DialogData(string id, string description, string speaker, bool everyday, int priority, ConditionData when, string start, NodeData[] nodes, DialogExtension[] extensions)
+        {
+            Id = id;
+            Description = description;
+            Speaker = speaker;
+            Everyday = everyday;
+            Priority = priority;
+            When = when;
+            Start = start;
+            _nodes = nodes;
+            Nodes = new ReadOnlyCollection<NodeData>(nodes);
+            Extensions = new ReadOnlyCollection<DialogExtension>(extensions);
+        }
+
+        public string Id { get; }
+
+        public string Description { get; }
+
+        /// <summary>The default speaker id, or null.</summary>
+        public string Speaker { get; }
+
+        /// <summary>True: said when the player talks to <see cref="Speaker"/>. False: scripted, started by id.</summary>
+        public bool Everyday { get; }
+
+        public int Priority { get; }
+
+        /// <summary>The condition to be picked as the everyday dialog, or null.</summary>
+        public ConditionData When { get; }
+
+        /// <summary>The start node id.</summary>
+        public string Start { get; }
+
+        /// <summary>Every node, sorted by id (ordinal).</summary>
+        public IReadOnlyList<NodeData> Nodes { get; }
+
+        public IReadOnlyList<DialogExtension> Extensions { get; }
+
+        /// <summary>The node with this id, or null. Allocates nothing.</summary>
+        public NodeData FindNode(string id)
+        {
+            var low = 0;
+            var high = _nodes.Length - 1;
+            while (low <= high)
+            {
+                var mid = low + ((high - low) >> 1);
+                var order = string.CompareOrdinal(_nodes[mid].Id, id);
+                if (order == 0) return _nodes[mid];
+                if (order < 0) low = mid + 1;
+                else high = mid - 1;
+            }
+            return null;
+        }
+    }
+}

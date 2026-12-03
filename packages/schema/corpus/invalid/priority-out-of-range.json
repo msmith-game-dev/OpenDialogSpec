@@ -1,0 +1,22 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lowkey"
+    }
+  },
+  "dialogs": {
+    "talk": {
+      "speaker": "guide",
+      "everyday": true,
+      "priority": 2147483648,
+      "start": "a",
+      "nodes": {
+        "a": {}
+      }
+    }
+  }
+}

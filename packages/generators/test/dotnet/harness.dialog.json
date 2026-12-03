@@ -1,0 +1,342 @@
+{
+  "opendialog": "0.1-draft",
+  "info": {
+    "title": "Harness",
+    "language": "en",
+    "description": "Exercises every part of the execution model from test/dotnet/Harness.cs."
+  },
+  "x-harness": {
+    "b": 2,
+    "a": [
+      1,
+      2
+    ]
+  },
+  "speakers": {
+    "hesk": {
+      "name": "Hesk",
+      "title": "Well Keeper",
+      "character": "x-arcanus-npc:zone2hesk",
+      "x-portrait": "hesk.png"
+    },
+    "player": {
+      "name": "You"
+    }
+  },
+  "dialogs": {
+    "hesk-everyday": {
+      "speaker": "hesk",
+      "everyday": true,
+      "start": "greet",
+      "nodes": {
+        "greet": {
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "when": {
+                  "hour": {
+                    "from": 6,
+                    "to": 12
+                  }
+                },
+                "next": "morning"
+              },
+              {
+                "when": {
+                  "hour": {
+                    "from": 22,
+                    "to": 6
+                  }
+                },
+                "next": "night"
+              },
+              {
+                "next": "anytime"
+              }
+            ]
+          }
+        },
+        "morning": {
+          "lines": [
+            {
+              "text": "Morning.",
+              "emotion": "happy"
+            }
+          ]
+        },
+        "night": {
+          "lines": [
+            {
+              "text": "Late, isn't it?"
+            }
+          ]
+        },
+        "anytime": {
+          "lines": [
+            {
+              "text": "Hello."
+            }
+          ]
+        }
+      }
+    },
+    "hesk-after-well": {
+      "speaker": "hesk",
+      "everyday": true,
+      "priority": 5,
+      "when": {
+        "state": {
+          "ref": "quest:wellspring",
+          "is": "completed"
+        }
+      },
+      "start": "a",
+      "nodes": {
+        "a": {
+          "lines": [
+            {
+              "text": "The well lives!"
+            }
+          ]
+        }
+      }
+    },
+    "hesk-also-high": {
+      "speaker": "hesk",
+      "everyday": true,
+      "priority": 5,
+      "when": {
+        "flag": {
+          "id": "never"
+        }
+      },
+      "start": "a",
+      "nodes": {
+        "a": {
+          "lines": [
+            {
+              "text": "Never said."
+            }
+          ]
+        }
+      }
+    },
+    "wellspring": {
+      "speaker": "hesk",
+      "start": "intro",
+      "nodes": {
+        "intro": {
+          "effects": [
+            {
+              "setFlag": {
+                "id": "met-hesk"
+              }
+            },
+            {
+              "start": "quest:wellspring"
+            }
+          ],
+          "lines": [
+            {
+              "id": "intro-1",
+              "text": "The water's low.",
+              "emotion": "sad"
+            },
+            {
+              "text": "Only with the key.",
+              "when": {
+                "not": {
+                  "has": {
+                    "ref": "item:sluice-key"
+                  }
+                }
+              }
+            },
+            {
+              "speaker": "player",
+              "text": "I'll help."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Here is the key.",
+              "when": {
+                "has": {
+                  "ref": "item:sluice-key",
+                  "count": 1
+                }
+              },
+              "effects": [
+                {
+                  "take": {
+                    "ref": "item:sluice-key"
+                  }
+                },
+                {
+                  "complete": "quest-objective:wellspring/return-key"
+                }
+              ],
+              "next": "thanks"
+            },
+            {
+              "text": "Shop?",
+              "when": {
+                "all": [
+                  {
+                    "flag": {
+                      "id": "shop-open",
+                      "scope": "player"
+                    }
+                  },
+                  {
+                    "any": [
+                      {
+                        "hour": {
+                          "from": 0,
+                          "to": 24
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "open": "x-arcanus-service:well"
+                }
+              ]
+            },
+            {
+              "id": "bye",
+              "text": "Bye."
+            }
+          ],
+          "next": "nothing-to-say"
+        },
+        "thanks": {
+          "effects": [
+            {
+              "give": {
+                "ref": "currency:magic-crystal",
+                "count": 50
+              }
+            },
+            {
+              "signal": {
+                "type": "play-cutscene",
+                "params": {
+                  "z": 1,
+                  "a": "well"
+                }
+              }
+            }
+          ],
+          "lines": [
+            {
+              "text": "Thank you!"
+            }
+          ]
+        },
+        "nothing-to-say": {
+          "lines": [
+            {
+              "text": "..."
+            }
+          ]
+        },
+        "first": {
+          "branch": {
+            "select": "first",
+            "cases": [
+              {
+                "when": {
+                  "flag": {
+                    "id": "nope"
+                  }
+                },
+                "next": "thanks"
+              },
+              {
+                "next": "nothing-to-say"
+              },
+              {
+                "next": "thanks"
+              }
+            ]
+          }
+        },
+        "empty-branch": {
+          "branch": {
+            "select": "random",
+            "cases": [
+              {
+                "when": {
+                  "flag": {
+                    "id": "nope"
+                  }
+                },
+                "next": "thanks"
+              }
+            ]
+          }
+        },
+        "loop-a": {
+          "lines": [
+            {
+              "text": "hidden",
+              "when": {
+                "flag": {
+                  "id": "nope"
+                }
+              }
+            }
+          ],
+          "next": "loop-b"
+        },
+        "loop-b": {
+          "lines": [
+            {
+              "text": "hidden",
+              "when": {
+                "flag": {
+                  "id": "nope"
+                }
+              }
+            }
+          ],
+          "next": "loop-a"
+        },
+        "end-now": {
+          "effects": [
+            {
+              "setFlag": {
+                "id": "met-hesk",
+                "value": false
+              }
+            }
+          ]
+        },
+        "gated-choices": {
+          "lines": [
+            {
+              "text": "Well?"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Key.",
+              "when": {
+                "flag": {
+                  "id": "nope"
+                }
+              },
+              "next": "thanks"
+            }
+          ],
+          "next": "nothing-to-say"
+        }
+      }
+    }
+  }
+}
