@@ -1,100 +1,118 @@
 # Architecture
 
-> Last updated: 2026-08-25
->
-> **Not designed yet.** This records the shape the repository takes and the constraints already
-> accepted. It does not describe code, because there is none. Re-run `/architecture` once the schema
-> milestone produces decisions to reconcile against.
+> Last updated: 2026-12-03
 
-OpenDialogSpec is intended to be two products in one repository, following the pattern
-[OpenQuestSpec](https://github.com/msmith-game-dev/OpenQuestSpec) established:
+OpenDialogSpec is two products in one repository, following
+[OpenQuestSpec](https://github.com/msmith-game-dev/OpenQuestSpec)'s architecture rule for rule (ADR-0001):
 
-1. **The specification** — a versioned, language-agnostic format for describing game dialogue. Its
-   normative artifact is a JSON Schema anyone can validate against without running our code.
-2. **The toolchain** — a parser, validator, and template-based code generator. Neither exists.
+1. **The specification** — a versioned, language-agnostic format for game dialogue. Its normative
+   artifacts are a JSON Schema and an exports declaration anyone can use without running our code.
+2. **The toolchain** — a pure validator, a CLI and a template-based code generator (Unity first).
 
-The specification must be able to outlive any particular implementation of the toolchain. That is
-the difference between publishing a format and publishing a tool, and it is the constraint most of
-the rules below follow from.
+The specification must be able to outlive any implementation of the toolchain.
 
----
+## Build status
+
+| Package | Status | What is there |
+|---|---|---|
+| `packages/schema` | **Shipped** 2026-12-03 | `opendialog-0.1-draft.schema.json`, `opendialog-0.1-draft.exports.json`, `SPECIFICATION.md`, 42-case corpus |
+| `packages/core` | **Shipped** 2026-12-03 | Parse, validate a catalogue (SEM-1 to SEM-8, open/closed runs), normalize. Pure |
+| `packages/generators` | **Shipped** 2026-12-03 | Unity target: `DialogCatalog`, typed ids, `DialogRunner` over `IDialogWorld` / `IDialogEffects`. Goldens, opt-in dotnet harness |
+| `packages/cli` | **Shipped** 2026-12-03 | `opendialog validate` (text/json, `--closed`), `opendialog generate unity` |
+
+## Place in the OpenGameSpec family
+
+This repository is authoritative for every rule about dialogue documents. The umbrella
+(`../OpenGameSpec`) describes it in `docs/opendialog/README.md` and lists it in `docs/specs.json`
+— **a release here is not finished until both are updated in one commit there**, kinds included.
+
+References to other specifications' entities follow OpenGameSpec
+[ADR-0004](https://github.com/msmith-game-dev/OpenGameSpec/blob/main/docs/adr/0004-cross-specification-references.md),
+adopted by deferral (ADR-0002). This specification defines the kinds `speaker`, `dialog` and
+`dialog-node`; the exports declaration says where they live.
 
 ## Folder structure
 
 ```
 packages/
-  schema/       The normative JSON Schema and specification prose.
-                ZERO runtime dependencies, so third parties can validate documents in
-                any language without our toolchain.
-                Contains no TypeScript logic — only .json schemas, .md prose, and the
-                conformance corpus.
-                Currently: SPECIFICATION.md as a placeholder, and an empty corpus.
-
-  <future>/     A pure core, then generators. Neither has a milestone yet, because
-                both depend on a schema that does not exist.
-
-docs/adr/       Why this specification is the way it is. Empty.
-examples/       Complete, valid documents. Empty.
+  schema/       Normative schema + exports declaration + SPECIFICATION.md + corpus/.
+                ZERO dependencies, no TypeScript.
+  core/         Parse -> schema -> semantic (catalogue) -> normalize. PURE.
+  generators/   DialogDocument -> engine code. templates/unity/*.hbs + src/unity/ (view model,
+                naming, literals). golden/ holds committed output; test/dotnet/ the C# harness.
+  cli/          argv, files, terminal output, exit codes. The only package touching fs/process.
+scripts/        Corpus under Ajv, schema meta-check, core purity, legal files. No validation logic.
+examples/       arcanus-legends.json (every Arcanus Legends dialog) + generated/unity/ goldens.
+docs/adr/       Seven accepted records. docs/prior-art-survey.md: Yarn Spinner, Ink, Twine.
 ```
 
-`tsconfig.base.json` is present and the pnpm workspace is wired, so the first package to arrive needs
-no build archaeology. There is deliberately **no root `tsconfig.json` and no `typecheck` script**: a
-solution file with no references is not a valid TypeScript project, and a typecheck that inspects
-nothing would report green while proving nothing. Both return with the first package.
+Dependency direction: `cli → generators → core → schema`. No package imports to its left.
 
----
+## Layer rules
 
-## Constraints already accepted
+Identical to OpenQuestSpec's (ADR-0001), restated briefly:
 
-Not open questions. These come from the family or from the licence, and changing one is an ADR.
+- **schema**: JSON and Markdown only; usable alone. A rule JSON Schema cannot express is a semantic
+  rule in `core`, documented in `SPECIFICATION.md`'s boundary section.
+- **core**: no `fs`, `process`, `console`, network; invalid input yields diagnostics, never
+  exceptions (`pnpm run purity` enforces imports). **Every traversal uses an explicit stack** —
+  conditions nest and nodes chain; Ajv's own recursion is caught and reported as `ODS0007`.
+- **generators**: return files, write none; never branch on `x-` content. **Templates render, they do
+  not decide**: conditions and effects reach templates as finished C# expressions built in
+  `view-model.ts`.
+- **cli**: a shell over `core` and `generators`; nothing worth testing without a process lives here.
 
-| Constraint | Consequence |
+## Validation
+
+Three layers (OpenGameSpec ADR-0004 §5): **schema** (Ajv against the published schema), **semantic**
+(SEM-1 to SEM-8, in `core/src/semantic.ts`), and **cross-document** — validation is over a
+**catalogue**, the files given together. Ids are unique per kind across it; references to this
+specification's kinds resolve across it; references to other specifications' kinds are counted as
+**unchecked** and become errors only in a closed run (`--closed`).
+
+Diagnostic codes `ODS0001`–`ODS0016` are permanent, catalogued in `core/src/diagnostic.ts`, class in
+`layer`. Exit codes: 0 valid, 1 invalid document, 2 usage, 70 internal.
+
+## Determinism
+
+Identical input gives byte-identical output: no timestamps, no paths; keyed maps sorted by id
+(codepoint order) in `core`; arrays whose order means something (lines, choices, cases, effects) keep
+it; `x-` and `signal.params` emitted as canonical JSON; `\n` line endings; files sorted by path.
+Tested in `golden.test.ts` (two runs, a fresh process, every key reversed).
+
+## Emitted code (Unity)
+
+Self-contained (ADR-0007): only the C# base library, C# 9, no `UnityEngine`. The runner implements the
+normative execution model in `SPECIFICATION.md`, reads the game through `IDialogWorld`, changes it
+through `IDialogEffects`, holds no saved state, never reads a clock, takes randomness from the host,
+and allocates nothing per step. A loop guard ends a dialog that moves more times than it has nodes
+without waiting. Conventions: `packages/generators/README.md`.
+
+## Testing
+
+| What | Where |
 |---|---|
-| Apache 2.0 | Third parties may implement this without asking. The express patent grant is the point. |
-| DCO sign-off | Enforced in CI. Retrofitting provenance onto existing contributors is the expensive path. |
-| The schema is normative | Prose describes the schema. Where they disagree, the prose is the bug. |
-| The corpus is part of the specification | Adding a case can invalidate someone's conformance claim, so corpus changes get announced rather than slipped in. |
+| Corpus under a third-party validator | `pnpm run corpus` (Ajv), CI also `check-jsonschema` |
+| Corpus through core, right rule per case | `core/src/conformance.test.ts` |
+| Core's own guarantees on hostile input | `core/src/contract.test.ts` |
+| Catalogues, closed runs, rule details | `core/src/semantic.test.ts` |
+| Goldens, determinism, emitted-file rules | `generators/src/unity/golden.test.ts` — `OPENDIALOG_UPDATE_GOLDEN=1` rewrites |
+| Emitted C# compiles and behaves | `OPENDIALOG_DOTNET=<dotnet> pnpm test` — C# 9, warnings as errors, runs `test/dotnet/Harness.cs` |
+| CLI contract | `cli/src/*.test.ts` |
 
-The remaining family conventions — JSON serialization, `N.M-draft` versioning, `x-` extensions — are
-**observed, not binding**. They were decided in OpenQuestSpec's records, which bind OpenQuestSpec
-alone. Adopting one here is a decision worth recording; so is diverging.
+`pnpm run check` runs everything CI runs. The dotnet harness is opt-in and not in CI; compiling inside
+Arcanus Legends' own Unity compilation is recorded per milestone in `MILESTONES.md`.
 
----
+## Decision records
 
-## Open questions
+| ADR | Status | Decision |
+|---|---|---|
+| [0001](docs/adr/0001-adopt-openquestspec-conventions.md) | Accepted | Adopt OpenQuestSpec's conventions one by one; prefix `ODS`; no `params` bag |
+| [0002](docs/adr/0002-adopt-family-references.md) | Accepted | Cross-spec references: defer to OpenGameSpec ADR-0004; kinds `speaker`, `dialog`, `dialog-node` |
+| [0003](docs/adr/0003-declarative-conditions-and-effects.md) | Accepted | Declarative conditions and effects, no expression language |
+| [0004](docs/adr/0004-presentation-emotion-only.md) | Accepted | Emotion is core; portraits, camera, timing, voice are `x-` |
+| [0005](docs/adr/0005-localization-inline-text-stable-keys.md) | Accepted | Inline source text, `info.language`, stable keys |
+| [0006](docs/adr/0006-document-shape-and-execution.md) | Accepted | Speakers + dialogs as node graphs; normative execution model |
+| [0007](docs/adr/0007-generated-runner-holds-no-saved-state.md) | Accepted | Runner over two interfaces, no saved state |
 
-These decide the architecture, and none has an answer. Stated here so the gap is a recorded fact
-rather than something rediscovered mid-implementation. `README.md` explains why each matters.
-
-- How a line references an entity another specification owns
-- Conditions and effects: expression language, or declarative vocabulary
-- Whether presentation data is in scope at all
-- How localization separates translatable strings from structure
-
-The second is the one with an architectural blast radius. An expression language means a parser, an
-evaluation-order specification, and a security surface, and it would make the "pure core" pattern
-substantially harder than it is for quests.
-
----
-
-## Testing strategy
-
-**Nothing to test yet.** Written now so it is not decided under deadline later.
-
-- **The corpus is the primary test artifact**, and it is a published one. Every rule the
-  specification states gets at least one case, and every case records its expected outcome and its
-  layer.
-- **The schema/semantic boundary is tested explicitly.** Cases that pass schema validation while
-  being invalid are the ones that catch an implementation claiming more conformance than it has.
-- **Unit tests** for any implementation package, colocated as `packages/*/src/**/*.test.ts`.
-- **No snapshot tests of generated output** without a golden file someone has actually read.
-
----
-
-## Not applicable
-
-Recorded so their absence is a decision rather than an oversight.
-
-- **Database, HTTP server, authentication** — this is a format and a toolchain. None applies.
-- **Runtime error handling** — the toolchain returns diagnostics rather than throwing, following
-  OpenQuestSpec's pure-core pattern. Applicable once code exists.
+A changed decision is a new record that supersedes the old one, then an update here.
